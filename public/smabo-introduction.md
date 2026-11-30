@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 第0回】smabo とは'
+title: 【smabo 製作ガイド 第0回】smabo とは
 tags:
   - ロボット
   - ESP32
@@ -7,7 +7,7 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: '2026-12-01T06:10:56+09:00'
+updated_at: '2026-12-01T06:58:45+09:00'
 id: b44221262da27618e3b2
 organization_url_name: null
 slide: false

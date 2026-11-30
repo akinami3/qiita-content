@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 第9回】🔌 smabo-esp32'
+title: "【smabo 製作ガイド 第9回】\U0001F50C smabo-esp32"
 tags:
   - ロボット
   - ESP32
@@ -7,7 +7,7 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: '2026-12-01T06:11:41+09:00'
+updated_at: '2026-12-01T06:58:45+09:00'
 id: 8009a5fc8e4c87c0923c
 organization_url_name: null
 slide: false

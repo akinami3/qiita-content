@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 第12回】🚗 移動ロボット'
+title: "【smabo 製作ガイド 第12回】\U0001F697 移動ロボット"
 tags:
   - ロボット
   - ESP32
@@ -7,7 +7,7 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: '2026-12-01T06:11:22+09:00'
+updated_at: '2026-12-01T06:58:45+09:00'
 id: 9d3b250e8335293094e1
 organization_url_name: null
 slide: false
