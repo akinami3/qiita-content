@@ -1,0 +1,24 @@
+# qiita-content
+
+Qiita の記事を [Qiita CLI](https://github.com/increments/qiita-cli) で管理するリポジトリです。main にプッシュすると、GitHub Actions（`.github/workflows/publish.yml`）が Qiita に投稿・更新します。
+
+## smabo 製作ガイド（`public/smabo-*.md`）
+
+Zenn の本「smabo-robot-guide」（非公開のリポジトリ zenn-content）から、`tools/from_zenn.py` で作っています。Qiita には本がないので、1 章を 1 記事にし、各記事に連載の何回目か・前後の回・目次へのリンクを付けています。
+
+```bash
+python3 tools/from_zenn.py ../zenn-content                       # 記事を作る・作り直す
+python3 tools/from_zenn.py ../zenn-content --qiita-user <ユーザー名>   # 投稿後: 記事どうしのリンクを Qiita に向ける
+```
+
+- 記事の .md は手で直さず、Zenn の本を直してから作り直します。
+- 画像は `images/` に置き、GitHub（raw.githubusercontent.com）から表示します。Qiita CLI は画像をアップロードできないためです。このリポジトリは公開にしておく必要があります。
+- 章どうしのリンクは、Qiita の記事に id がまだないときは smabo のサイトの同じガイドへ向けます。投稿して id が付いたら、`--qiita-user` を付けて作り直すと Qiita の記事へのリンクになります。
+- 作り直しても、front matter の `id`・`updated_at`・`private`・`ignorePublish` などはそのまま残します。
+- 新しく作った記事は `ignorePublish: true` で、プッシュしても投稿されません。投稿するときに `false` にします。
+
+## 初めて使うとき
+
+1. Qiita で「read_qiita」「write_qiita」のアクセストークンを作り、`npx qiita login` でログインする（`npx qiita preview` でプレビューできるようになる）
+2. GitHub のリポジトリの Settings → Secrets and variables → Actions に、そのトークンを `QIITA_TOKEN` として登録する
+3. 投稿する記事の `ignorePublish` を `false` にしてプッシュする

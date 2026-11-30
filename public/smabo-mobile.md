@@ -1,0 +1,296 @@
+---
+title: '【smabo 製作ガイド 13/18】🚗 移動ロボット'
+tags:
+  - ロボット
+  - ESP32
+  - ROS2
+  - Python
+  - 3Dプリンタ
+private: false
+updated_at: ''
+id: null
+organization_url_name: null
+slide: false
+ignorePublish: true
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
+---
+:::note info
+この記事は「smabo 製作ガイド」（全 18 回）の第 13 回です。[目次](https://smabo-smartphone-robot.github.io/)
+:::
+
+TTモータとどこでもキャスターSを使い、コントローラー・画像処理による移動ロボット機能を実装します。
+
+## ロードマップ
+
+本ページは、以下ロードマップ「移動ロボット」のガイドページです。
+
+また、本ページは「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のガイドを実施している前提で話を進めます。
+
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（移動ロボットをハイライト）" width="400">
+
+## 概要
+
+本ページでは「移動ロボット」機能の実装について解説します。
+
+具体的には、以下の内容を実施します。
+
+- 移動ロボットのコントローラー制御
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/tt_motor_manual_control.gif)
+
+- 移動ロボットの画像処理による制御
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/tt_motor_img_proc.gif)
+
+![smabo システム構成図（移動ロボットに関わるデータの流れをハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile-sys-1.png)
+
+## 必要パーツ
+
+「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のパーツに加えて、以下のパーツが必要です。
+
+| 部品名 | 商品URL | 備考 |
+| --- | --- | --- |
+| トイDCモータ用タイヤ | [link](https://www.amazon.co.jp/dp/B0GGBJ28H4) | 互換品でも可。 |
+| TTモータ | [link](https://www.amazon.co.jp/dp/B0F87YT715) | コネクタピン付きの方が、ブレッドボードに差しやすくて、抜けにくいのでお勧めです。<br><br> 互換品は多数ありますが、[一般的なTTモーターの寸法](https://docs.sunfounder.com/projects/3in1-kit/ja/latest/components/component_tt_motor.html)と大きく異なる場合は、上手く取り付けることができないので注意してください。 |
+| どこでもキャスターS | [link](https://www.amazon.co.jp/dp/B0091GH8YU) | - |
+
+## パーツの印刷
+
+今回、新たに追加されるパーツを3Dプリンタで印刷します。
+
+> 3Dプリンタは機種によって「印刷する際に使用するソフト」が異なるため、ここでは具体的な設定手順ではなく、ポイントのみを記載します。
+
+以下のパーツを図の向きに設定して、印刷してください。
+
+:::note info
+**印刷の際の注意点**
+
+- パーツのつけ外しの際に、根本から折れにくくするため、凸部は横向きにして印刷
+- サポート材は必ずONにした状態で印刷
+:::
+
+- smabo-hardware/stl/mobile_robot/dc_motor_caster.stl
+    ![3Dプリントした移動ロボット用パーツdc_motor_caster](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_print_dc_motor_caster.png)
+
+- smabo-hardware/stl/mobile_robot/tt_motor/tt_motor_bottom.stl
+    ![3Dプリントした移動ロボット用パーツtt_motor_bottom](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_print_tt_motor_bottom.png)
+
+- smabo-hardware/stl/mobile_robot/tt_motor/tt_motor_stopper1.stl × 2
+  - 左右にモータをつけるので2つ印刷します。
+    ![3Dプリントしたttモーター固定パーツtt_motor_stopper1](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_print_tt_motor_stopper1.png)
+
+- smabo-hardware/stl/mobile_robot/tt_motor/tt_motor_stopper2_LR.stl
+  - 左右のモーター用のパーツがつながっているので、1つ印刷します。
+    ![3Dプリントしたttモーター固定パーツtt_motor_stopper2_LR](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_print_tt_motor_stopper2_LR.png)
+
+## 組み立て手順
+
+以下動画のように、必要パーツを組み立てます。
+
+※ 動画には、前回までに印刷したパーツも含まれます
+
+![移動ロボット 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_smabo_tt_motor_v2.gif)
+
+:::note info
+**組み立ての際のポイント**
+
+組み立て動画では、ttモーター、及びどこでもキャスターSの取り付け手順は分からないため、以下に記載します。
+
+最初に、下図のように「dc_motor_caster.stl」にどこでもキャスターSを貼り付けます。
+![どこでもキャスターSを貼り付ける前のdc_motor_caster](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/dc_motor_caster_before.jpg)
+![どこでもキャスターSを貼り付けたdc_motor_caster](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/dc_motor_caster_after.jpg)
+
+次に、「tt_motor_bottom.stl」に対して「tt_motor_stopper1.stl」「tt_motor_stopper2_LR.stl」を使ってttモーターを固定します。
+![tt_motor_stopperでttモーターを固定した状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/tt_motor_assemble.jpg)
+:::
+
+## 配線
+
+下記表の内容に従って、配線します。
+
+※ 下記表において、「接続先1」と「接続先2」は、両者が回路的に直接繋がっていることを指します。
+
+### 乾電池
+
+| 接続先1 | 接続先2 | 補足 |
+| --- | --- | --- |
+| 乾電池バッテリーボックスの+極 | ブレッドボードの+極の**右側** | 以降、右側を6V電圧として扱うため注意 |
+| 乾電池バッテリーボックスの-極 | ブレッドボードの-極 | - |
+
+### ESP32
+
+| 接続先1 | 接続先2 | 補足 |
+| --- | --- | --- |
+| ESP32の3.3V | ブレッドボードの+極の**左側** | 以降、左側を3.3V電圧として扱うため注意 |
+| ESP32のGND | ブレッドボードの-極 | - |
+
+### TB6612FNG
+
+| 接続先1 | 接続先2 | 補足 |
+| --- | --- | --- |
+| TB6612FNGのPWMA | config.jsonの`dc/pins/pwma`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 32<br>- config.esp32s3-devkitc1.json：GPIO 4 |
+| TB6612FNGのAIN2 | config.jsonの`dc/pins/ain2`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 33<br>- config.esp32s3-devkitc1.json：GPIO 5 |
+| TB6612FNGのAIN1 | config.jsonの`dc/pins/ain1`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 25<br>- config.esp32s3-devkitc1.json：GPIO 6 |
+| TB6612FNGのSTBY | config.jsonの`dc/pins/stby`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 26<br>- config.esp32s3-devkitc1.json：GPIO 7 |
+| TB6612FNGのBIN1 | config.jsonの`dc/pins/bin1`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 27<br>- config.esp32s3-devkitc1.json：GPIO 15 |
+| TB6612FNGのBIN2 | config.jsonの`dc/pins/bin2`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 14<br>- config.esp32s3-devkitc1.json：GPIO 16 |
+| TB6612FNGのPWMB | config.jsonの`dc/pins/pwmb`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 12<br>- config.esp32s3-devkitc1.json：GPIO 17 |
+| TB6612FNGのVM | ブレッドボードの+極の**右側** | モーターの電源（6V） |
+| TB6612FNGのVCC | ブレッドボードの+極の**左側** | ロジックの電源（3.3V） |
+| TB6612FNGのGND | ブレッドボードの-極 | TB6612FNGには3つGNDピンがありますが、全てブレッドボードの-極に挿してください |
+
+### TTモーター
+
+| 接続先1 | 接続先2 | 補足 |
+| --- | --- | --- |
+| TTモーター（左車輪）の端子1 | TB6612FNGのA01 | - |
+| TTモーター（左車輪）の端子2 | TB6612FNGのA02 | 前後が逆に回るときは、端子1と端子2を入れ替える |
+| TTモーター（右車輪）の端子1 | TB6612FNGのB02 | - |
+| TTモーター（右車輪）の端子2 | TB6612FNGのB01 | 前後が逆に回るときは、端子1と端子2を入れ替える |
+
+ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場合）の配線図は、以下になります（ブレッドボードだけだと穴が足りないため、TB6612FNGは、ミニブレッドボードにて配線しています）。
+
+![ttモーターとモータードライバTB6612FNG・ESP32の配線図](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/fritzing_tt_motor_v2.png)
+
+:::note info
+**TB6612FNG配線の際のポイント1**
+
+TB6612FNGは、裏側に各ピンの役割が記載してあるため、配線前によく確認しておきましょう。
+
+※ 当然ですが、ブレッドボードに挿すと裏面から見たピン位置と左右逆になるため注意しましょう。
+![TB6612FNGモータードライバ裏面のピン配置](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_tb6612fng_backside.png)
+[参考画像：デュアル・モータードライバTB6612FNG(連続最大1.2A)（スイッチサイエンス）](https://www.switch-science.com/products/385)
+:::
+
+:::note info
+**TB6612FNG配線の際のポイント**
+
+TB6612FNGのPWMA〜PWMBピンについてですが、「ESP32側で対応するピン位置を連続になるように設定」しておけば、下図のように
+- ジャンプワイヤーを一本ずつ剥かず、7本分まとめて扱うことができる
+
+ため配線がすっきりします。
+
+![ミニブレッドボード上のTB6612FNGの配線](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/TB6612FNG__wiring.jpg)
+:::
+
+## 完成形
+
+今回作成したロボットの完成形は下図のようになります。
+
+![ttモーターで走る移動ロボット版smaboの完成形](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_tt_motor.jpg)
+
+## 動作手順
+
+### 起動手順
+
+**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+
+#### smabo-brainの起動
+
+最初に、PC/SBCからsmabo-brainを起動します。
+
+```bash
+cd ~/smabo-brain
+```
+
+```bash
+python3 -m brain
+```
+
+#### smabo-webの起動
+
+次に、PCからsmabo-webを起動します。
+
+```bash
+cd ~/smabo-web
+```
+```bash
+npm run dev
+```
+
+この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+
+#### smabo-brain <-> smabo-webの接続
+
+smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
+
+![smabo-web右下の「Brain connected」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_brain_connected.png)
+
+#### smabo-brain <-> esp32の接続
+
+smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
+
+![smabo-webからESP32へのWebSocket疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_ws_ping.png)
+
+:::note info
+**接続できなかった場合**
+
+上記手順で通信の疎通が失敗した場合は、`config.json`のWiFiの設定を確認してください。もし、間違っている箇所があった場合、修正した後esp32に再書き込みしてください。
+:::
+
+#### smabo-web <-> esp32の接続
+
+「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+
+![smabo-webからESP32へのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_rest_ping.png)
+
+その後、smabo-webの「Config」タブを開いてください。
+
+### dcモータの有効化
+
+smabo-webの「Config」タブにて
+
+- 「Modes/dc_drive」を有効化
+
+します。
+
+![smabo-webのConfigでModes/dc_driveを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_config_dc_drive_enable.png)
+
+### コントローラー制御
+
+コントローラー制御の手順を説明します。
+
+「Drive」タブのコントローラで移動ロボットのsmaboを制御できます。
+
+![smabo-webのDriveタブのコントローラ](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_web_drive_tab.png)
+
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/tt_motor_manual_control.gif)
+
+### 画像処理による制御
+
+画像処理による制御の手順を説明します。
+
+「Vision」タブの「Detection」にて、
+- 「Enabled」を有効化し、
+- 任意の認識モードを設定（ここでは、colorモードで青色の物体を認識するように設定しています）
+
+します。
+
+![smabo-webで指定した色の物体を認識する設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_vision_detection.jpg)
+
+次に、「Behaviors」の
+- 「Drive follow」を有効化します。
+
+![BehaviorsのDrive followを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_vision_drive_follow_enable.png)
+
+なお、Drive followモードでは、カメラから見た認識物体のサイズが「Target size」を維持するように、移動ロボットが前後方向に動きます（具体的なサイズは、preview画面の青枠にて確認可能）。
+
+![previewの青枠で目標サイズを確認](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile_vision_target_size_preview.png)
+
+設定完了後、スマホカメラの前に認識対象の物体を近づけると、物体に追従するように移動ロボットのsmaboが動作します。
+
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/tt_motor_img_proc.gif)
+
+## 次回
+
+次回は、以下ロードマップの
+
+- [エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+
+について解説します。
+
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mobile-rmap-3.png" alt="smabo 製作ガイドのロードマップ図（次回：エンコーダ付移動ロボット をハイライト）" width="400">
+
+---
+
+前の回: [🔄 首振り](https://smabo-smartphone-robot.github.io/guides/neck/)  
+次の回: [🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)

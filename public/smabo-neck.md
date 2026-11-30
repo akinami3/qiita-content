@@ -1,0 +1,307 @@
+---
+title: '【smabo 製作ガイド 12/18】🔄 首振り'
+tags:
+  - ロボット
+  - ESP32
+  - ROS2
+  - Python
+  - 3Dプリンタ
+private: false
+updated_at: ''
+id: null
+organization_url_name: null
+slide: false
+ignorePublish: true
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
+---
+:::note info
+この記事は「smabo 製作ガイド」（全 18 回）の第 12 回です。[目次](https://smabo-smartphone-robot.github.io/)
+:::
+
+MG996Rサーボを使った首振り機能。コントローラー・ランダム・画像処理による首振り制御を実装します。
+
+## ロードマップ
+
+本ページは、以下ロードマップ「首振り」のガイドページです。
+
+また、本ページは「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のガイドを実施している前提で話を進めます。
+
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（首振り をハイライト）" width="400">
+
+## 概要
+
+本ページでは「首振り機能」について解説します。
+
+具体的には、以下の内容を実施します。
+
+- 首振りのコントローラー制御
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck_manual.gif)
+
+- 首振りのランダム制御
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck_random.gif)
+
+- 画像認識による首振り制御
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck_img_proc.gif)
+
+![smabo システム構成図（首振り をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck-sys-1.png)
+
+## 必要パーツ
+
+「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のパーツに加えて、以下のパーツが必要です。
+
+| 部品名 | 商品URL | 備考 |
+| --- | --- | --- |
+| MG996R | [link](https://akizukidenshi.com/catalog/g/g112534/) | 互換品でも良いですが、ホーンのサイズが純正と異なる場合は、パーツにうまくはまりません。<br>そのため、ホーンを削るか、3Dモデルの修正が発生する可能性があります。 |
+
+## パーツの印刷
+
+今回、新たに追加されるパーツを3Dプリンタで印刷します。
+
+> 3Dプリンタは機種によって「印刷する際に使用するソフト」が異なるため、ここでは具体的な設定手順ではなく、ポイントのみを記載します。
+
+以下のパーツを図の向きに設定して、印刷してください。
+
+:::note info
+**印刷の際の注意点**
+
+- パーツのつけ外しの際に、根本から折れにくくするため、凸部は横向きにして印刷
+- サポート材は必ずONにした状態で印刷
+:::
+
+- smabo-hardware/stl/pan/mg996r/pan_adapter.stl
+    ![3Dプリントした首振り用パーツpan_adapter](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_print_pan_adapter.png)
+
+- smabo-hardware/stl/pan/mg996r/pan_plate_top.stl
+    ![3Dプリントした首振り用パーツpan_plate_top](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_print_pan_plate_top.png)
+
+- smabo-hardware/stl/pan/mg996r/pan_stand_left.stl
+    ![3Dプリントした首振り用パーツpan_stand_left](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_print_pan_stand_left.png)
+
+- smabo-hardware/stl/pan/mg996r/pan_stand_right.stl
+    ![3Dプリントした首振り用パーツpan_stand_right](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_print_pan_stand_right.png)
+
+## 組み立て手順
+
+以下動画のように、必要パーツを組み立てます。
+
+※ 動画には、前回までに印刷したパーツも含まれます
+
+![首振り 組み立て動画](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_neck_v2.gif)
+
+:::note info
+**組み立ての際のポイント**
+
+組み立て動画では、MG996Rの取り付け手順は分からないため、以下に記載します。
+
+なお、首振りの可動範囲は下動画のようになるため、参考にしながら組み立ててください。
+![首振り 可動範囲](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_neck_joint_range.gif)
+
+最初に、下図のように「pan_stand_left」と「pan_stand_right」でMG996Rを固定します。
+![pan_stand_leftとpan_stand_rightで首振り用サーボを固定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_create_1.jpg)
+
+そして、pan_plate_topを上から被せてホーンをはめ込みます（工具不要でも組み立て可能ですが、MG996Rに付属のネジでホーンとサーボを固定してもOKです）。
+![pan_plate_topを上からスライドさせてサーボホーンにはめる](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_create_2.jpg)
+:::
+
+## 配線
+
+下記表の内容に従って、配線します。
+
+※ 下記表において、「接続先1」と「接続先2」は、両者が回路的に直接繋がっていることを指します。
+
+### 乾電池
+
+| 接続先1 | 接続先2 | 補足 |
+| --- | --- | --- |
+| 乾電池バッテリーボックスの+極 | ブレッドボードの+極の**右側** | 以降、右側を6V電圧として扱うため注意 |
+| 乾電池バッテリーボックスの-極 | ブレッドボードの-極 | - |
+
+### ESP32
+
+| 接続先1 | 接続先2 | 補足 |
+| --- | --- | --- |
+| ESP32の3.3V | ブレッドボードの+極の**左側** | 以降、左側を3.3V電圧として扱うため注意 |
+| ESP32のGND | ブレッドボードの-極 | - |
+
+### PCA9685
+
+| 接続先1 | 接続先2 | 補足 |
+| --- | --- | --- |
+| PCA9685のV+ | ブレッドボードの+極の**右側** | サーボの電源（6V） |
+| PCA9685のVCC | ブレッドボードの+極の**左側** | ロジックの電源（3.3V）。SDA・SCLの信号もこの電圧になる |
+| PCA9685のSDA | config.jsonの`i2c/sda`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 18<br>- config.esp32s3-devkitc1.json：GPIO 11 |
+| PCA9685のSCL | config.jsonの`i2c/scl`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 5<br>- config.esp32s3-devkitc1.json：GPIO 10 |
+| PCA9685のGND | ブレッドボードの-極 | - |
+
+### MG996R
+
+| 接続先1 | 接続先2 | 補足 |
+| --- | --- | --- |
+| MG996R（首）のコネクタ | PCA9685のchannel 2 | - |
+
+ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場合）の配線図は、以下になります。
+
+※ デフォルト設定の場合、首のサーボをchannel=2に接続してください。
+
+![首振り用サーボとPCA9685・ESP32の配線図](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/fritzing_neck_v2.png)
+
+## 完成形
+
+今回作成したロボットの完成形は下図のようになります。
+
+![首振り機構を取り付けたsmaboの完成形](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck.jpg)
+
+## 動作手順
+
+### 起動手順
+
+**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+
+#### smabo-brainの起動
+
+最初に、PC/SBCからsmabo-brainを起動します。
+
+```bash
+cd ~/smabo-brain
+```
+
+```bash
+python3 -m brain
+```
+
+#### smabo-webの起動
+
+次に、PCからsmabo-webを起動します。
+
+```bash
+cd ~/smabo-web
+```
+```bash
+npm run dev
+```
+
+この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+
+#### smabo-brain <-> smabo-webの接続
+
+smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
+
+![smabo-web右下の「Brain connected」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_brain_connected.png)
+
+#### smabo-brain <-> esp32の接続
+
+smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
+
+![smabo-webからESP32へのWebSocket疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_ws_ping.png)
+
+:::note info
+**接続できなかった場合**
+
+上記手順で通信の疎通が失敗した場合は、`config.json`のWiFiの設定を確認してください。もし、間違っている箇所があった場合、修正した後esp32に再書き込みしてください。
+:::
+
+#### smabo-web <-> esp32の接続
+
+「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+
+![smabo-webからESP32へのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_rest_ping.png)
+
+その後、smabo-webの「Config」タブを開いてください。
+
+### サーボ設定
+
+smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設定を変更可能です。
+
+ここでは、
+- 「head_pan」を有効化
+
+します。
+
+![smabo-webのConfigでhead_panを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_config_head_pan_enable.jpg)
+
+### コントローラー制御
+
+コントローラー制御の手順を説明します。
+
+「Config」タブの「Modes/servos」にて、head_panの
+- 「mode」を「manual」
+
+に設定してください。
+
+![head_panのmodeをmanualに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_config_mode_manual.jpg)
+
+「Servo」タブで各サーボの角度を変更すると、それに合わせてsmaboが左右に動作します。
+
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck_manual.gif)
+
+### ランダム制御
+
+ランダム制御の手順を説明します。
+
+「Config」タブの「Modes/servos」にて、head_panの
+- 「mode」を「random」
+- 「group」を「neck」
+
+に設定してください。
+
+![head_panのmodeをrandom、groupをneckに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_config_mode_random.jpg)
+
+:::note info
+**random_group**
+
+同じrandom_groupに設定されたサーボモーターは、同じタイミングでランダムに動作します。
+
+なお、新規のrandom_groupは「Add Random group」をクリックすると、追加できます。
+
+![smabo-webの「Add Random group」でランダム動作グループを追加](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_add_random_group.png)
+:::
+
+しばらく待つと、ランダムなタイミングでsmaboが左右に動作することが確認できます。
+
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck_random.gif)
+
+### 画像処理による制御
+
+画像処理による制御の手順を説明します。
+
+「Config」タブの「Modes/servos」にて、head_panの
+- 「mode」を「manual」
+
+に設定してください。
+
+![head_panのmodeをmanualに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_config_mode_manual.jpg)
+
+「Vision」タブの「Detection」にて、
+- 「Enabled」を有効化し、
+- 任意の認識モードを設定（ここでは、colorモードで青色の物体を認識するように設定しています）
+
+します。
+
+![smabo-webで指定した色の物体を認識する設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_vision_detection.jpg)
+
+次に、「Behaviors」の
+- 「Servo follow」を有効化し、
+- 「Pan joint」を「head_pan」
+- 「Pan direction」を「reversed (−1)」
+
+に設定します。
+
+![BehaviorsでサーボをFollowさせPan Directionをreversedに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_vision_servo_follow.jpg)
+
+設定完了後、スマホカメラの前に認識対象の物体を近づけると、物体に追従するようにsmaboが首振りすることが確認できます。
+
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck_img_proc.gif)
+
+## 次回
+
+本ページはロードマップ上の終着点のひとつです。
+
+他の機能も実装する場合は、ロードマップから次のページへ進んでください。
+
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck-rmap-4.png" alt="smabo 製作ガイドのロードマップ図（首振り をハイライト）" width="400">
+
+---
+
+前の回: [🤏 ハンド](https://smabo-smartphone-robot.github.io/guides/hand/)  
+次の回: [🚗 移動ロボット](https://smabo-smartphone-robot.github.io/guides/mobile/)
