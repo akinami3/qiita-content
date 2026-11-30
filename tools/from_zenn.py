@@ -28,7 +28,46 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOK = os.path.join(a.zenn, "books", "smabo-robot-guide")
 SITE = "https://smabo-smartphone-robot.github.io"
 SERIES = "smabo 製作ガイド"
-TAGS = ["ロボット", "ESP32", "ROS2", "Python", "3Dプリンタ"]
+# each article's title (before 【smabo 製作ガイド 第N回】) and tags (at most 5, all existing Qiita tags),
+# written so that people who do not know smabo can tell what the article does
+ARTICLES = {
+    "introduction": ("スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット",
+                     ["ロボット", "3Dプリンタ", "電子工作", "ESP32", "個人開発"]),
+    "smabo-brain": ("スマホロボットの頭脳を作る",
+                    ["Python", "RaspberryPi", "ロボット", "WebSocket", "個人開発"]),
+    "smabo-web": ("スマホロボットをブラウザから操作・可視化する",
+                  ["ロボット", "WebSocket", "IoT", "電子工作", "個人開発"]),
+    "smabo-app": ("スマホロボットの顔とセンサーをスマホアプリで作る（Flutter）",
+                  ["Flutter", "Android", "スマートフォン", "ロボット", "個人開発"]),
+    "smabo-face": ("スマホロボットの顔を制御する",
+                   ["Flutter", "スマートフォン", "ロボット", "電子工作", "個人開発"]),
+    "smabo-sensors": ("スマホロボットのセンサ情報を可視化する",
+                      ["Flutter", "スマートフォン", "IoT", "ロボット", "個人開発"]),
+    "audioproc": ("スマホロボットに音声認識と発話をさせる",
+                  ["音声認識", "Flutter", "スマートフォン", "ロボット", "個人開発"]),
+    "imgproc": ("スマホロボットにスマホのカメラで物体を認識させる",
+                ["画像認識", "Python", "スマートフォン", "ロボット", "個人開発"]),
+    "base": ("スマホロボットの土台を3Dプリントする",
+             ["3Dプリンタ", "Fusion360", "3DCAD", "ロボット", "電子工作"]),
+    "smabo-esp32": ("スマホロボットをESP32で制御する",
+                    ["ESP32", "MicroPython", "電子工作", "IoT", "ロボット"]),
+    "hand": ("スマホロボットのハンドをサーボモータで動かす（SG90）",
+             ["ESP32", "MicroPython", "サーボモータ", "PCA9685", "電子工作"]),
+    "neck": ("スマホロボットにサーボモータで首振りさせる（MG996R）",
+             ["ESP32", "MicroPython", "サーボモータ", "画像認識", "電子工作"]),
+    "mobile": ("スマホロボットに移動ロボットの機能を追加する（ttモータ）",
+               ["ESP32", "MicroPython", "画像認識", "ロボット", "電子工作"]),
+    "arm": ("スマホロボットにロボットアームの機能を追加する（SG90）",
+            ["ロボットアーム", "ESP32", "MicroPython", "サーボモータ", "電子工作"]),
+    "encmobile": ("スマホロボットの自己位置をオドメトリで推定する（DG01D-E）",
+                  ["ESP32", "MicroPython", "モーター", "ロボット", "電子工作"]),
+    "brainros": ("スマホロボットをROS 2と連携する",
+                 ["ROS2", "ROS", "Python", "Docker", "ロボット"]),
+    "nav": ("スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）",
+            ["ROS2", "navigation2", "SLAM", "Lidar", "ロボット"]),
+    "plan": ("スマホロボットでロボットアームの動作計画をする（MoveIt2）",
+             ["ROS2", "Moveit2", "ロボットアーム", "ROS", "ロボット"]),
+}
 # front matter keys in the order Qiita CLI writes them
 KEYS = ["title", "tags", "private", "updated_at", "id", "organization_url_name", "slide",
         "ignorePublish", "posting_campaign_uuid", "agreed_posting_campaign_term"]
@@ -76,6 +115,24 @@ def url(ch):
     return f"{SITE}/guides/{page}/"
 
 
+# the name of each chapter on the roadmap figure (the site's public/js/roadmap.js: icon and label).
+# The table of contents and 次回 show it before the article title, so readers can find the article on the figure.
+ROADMAP = {
+    "introduction": "smabo とは",
+    "smabo-brain": "🧠 smabo-brain", "smabo-web": "🖥️ smabo-web", "smabo-app": "📱 smabo-app",
+    "smabo-face": "😊 smaboの顔", "smabo-sensors": "📲 スマホセンサ", "audioproc": "🎤 音声処理",
+    "imgproc": "👁️ 画像処理", "base": "🧩 ベースパーツの作成", "smabo-esp32": "🔌 smabo-esp32",
+    "hand": "🤏 ハンド", "neck": "🔄 首振り", "mobile": "🚗 移動ロボット", "arm": "🦾 ロボットアーム",
+    "encmobile": "⚙️ エンコーダ付", "brainros": "🤖 brain-ros", "nav": "🗺️ ナビゲーション", "plan": "📐 動作計画",
+}
+
+
+def entry(k, c, link=True):
+    """「【第N回】<roadmap name>：[<article title>](url)」"""
+    name = ARTICLES[c][0]
+    return f"【第{k}回】{ROADMAP[c]}：" + (f"[{name}]({url(c)})" if link else name)
+
+
 def chapter_title(ch):
     return re.search(r'^title: "(.*)"$', open(os.path.join(BOOK, ch + ".md")).read(), re.M).group(1)
 
@@ -90,18 +147,16 @@ def image(m):
 
 
 def toc(i):
-    """the list of all articles, as 「【第N回】title」, with this one (i) in bold and unlinked.
+    """the list of all articles, as 「【第N回】<roadmap name>：title」, with this one (i) in bold and unlinked.
     A bullet list, because Qiita numbers an ordered list from 1 even when it starts at 0."""
-    items = []
-    for k, c in enumerate(chapters):
-        t = chapter_title(c)
-        items.append(f"- **【第{k}回】{t}（この記事）**" if k == i else f"- 【第{k}回】[{t}]({url(c)})")
-    return "\n".join(items)
+    return "\n".join(f"- **{entry(k, c, link=False)}（この記事）**" if k == i else f"- {entry(k, c)}"
+                     for k, c in enumerate(chapters))
 
 
 def animation(ch):
     """the chapter's first animation (gif), in its 概要 if there is one there, for the 次回 section"""
     text = open(os.path.join(BOOK, ch + ".md")).read()
+    text = re.split(r"^## 次回\n", text, flags=re.M)[0]  # not the next chapter's GIF in the book's 次回
     o = re.search(r"^## 概要\n.*?(?=^## )", text, re.M | re.S)
     gifs = re.findall(r"/images/smabo/([\w.-]+\.gif)", o.group(0) if o else "") or \
         re.findall(r"/images/smabo/([\w.-]+\.gif)", text)
@@ -116,43 +171,16 @@ def convert(i, ch):
         # the first article is written for Qiita (tools/introduction.md), not taken from the book
         body = open(os.path.join(ROOT, "tools", "introduction.md")).read().strip()
     else:
+        # the book's chapters already have the series layout (zenn-content tools/convert.py restructure()):
+        # 概要 first, the chapters to do first in a message, 次回 last
         text = open(os.path.join(BOOK, ch + ".md")).read()
         body = re.match(r"---\n.*?\n---\n(.*)", text, re.S).group(1).strip()
-        body = re.sub(r"^必要な構成：.*\n+", "", body)
-        # the roadmap section: the chapters to do first go in a note
-        m = re.search(r"^## ロードマップ\n\n本ページは、以下ロードマップ「[^」\n]*」のガイドページです。\n\n"
-                     r"(?:また、(本ページは[^\n]*)\n\n)?(!\[[^\n]*\]\(/images/smabo/[^\n]*\))\n+", body, re.M)
-        if not m:
-            raise SystemExit(f"{ch}: roadmap section not found")
-        before = ""
-        if m.group(1):
-            # link the chapter names the book left unlinked (「smabo-app」 -> 「[smabo-app](./smabo-app)」)
-            names = {chapter_title(c).split(" ", 1)[-1]: c for c in chapters}
-            note = re.sub(r"「([^」\[]+)」", lambda n: f"「[{n.group(1)}](./{names[n.group(1)]})」"
-                          if n.group(1) in names else n.group(0), m.group(1))
-            before = f"\n\n:::note info\n{note}\n:::"
-        rest = body[m.end():]  # the lead sentence before the roadmap is dropped
-        # the 概要 section goes first
-        o = re.search(r"^## 概要\n.*?(?=^## )", rest, re.M | re.S)
-        if not o:
-            raise SystemExit(f"{ch}: 概要 section not found")
-        top = o.group(0).strip()
-        # the system diagram in 概要: dropped where 概要 shows the feature in an animation, otherwise
-        # (the articles on a component itself, such as smabo-brain) moved to the bottom of 概要
-        sysfig = re.search(r"\n*(!\[smabo システム構成図[^\]]*\]\([^)]*\))", top)
-        if sysfig:
-            top = top[:sysfig.start()] + top[sysfig.end():]
-            if ".gif" not in top:
-                top = top.rstrip() + "\n\n" + sysfig.group(1)
-        # the roadmap figure is dropped
-        # the note on the chapters to do first goes right under the 概要 heading
-        if before:
-            top = top.replace("## 概要\n\n", f"## 概要\n\n{before.strip()}\n\n", 1)
-        body = top + "\n\n" + (rest[:o.start()] + rest[o.end():]).strip()
-        # the 次回 section (the roadmap with the next chapters) is dropped: the article ends with the
-        # links to the previous / next article and the table of contents
-        n = re.search(r"^## 次回\n", body, re.M)
-        if not n or re.search(r"^## ", body[n.end():], re.M):
+        if not body.startswith("## 概要\n"):
+            raise SystemExit(f"{ch}: the chapter does not start with 概要")
+    # the book's 次回 is replaced by the one below (with 【第N回】)
+    n = re.search(r"^## 次回\n", body, re.M)
+    if n:
+        if re.search(r"^## ", body[n.end():], re.M):
             raise SystemExit(f"{ch}: 次回 is not the last section")
         body = body[:n.start()].strip()
     if ch != "introduction":
@@ -163,8 +191,6 @@ def convert(i, ch):
                 f"初回記事：[【第0回】{chapter_title('introduction')}]({url('introduction')})\n:::\n\n" + body)
     body = re.sub(r"!\[([^\]]*)\]\(/images/smabo/([^)\s]+)(?: =(\d+)x)?\)", image, body)
     body = re.sub(r"\]\(\./([\w-]+)\)", lambda m: f"]({url(m.group(1))})", body)
-    body = re.sub(r"^(\*\*スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。\*\*)$",
-                  r":::note info\n\1\n:::", body, flags=re.M)
     body = re.sub(r"^:::message alert\s*$", ":::note alert", body, flags=re.M)
     body = re.sub(r"^:::message\s*$", ":::note info", body, flags=re.M)
     # a blank line under an image followed by text, since Qiita leaves little space there
@@ -176,16 +202,25 @@ def convert(i, ch):
     foot = ""
     if i < N - 1:
         nxt = chapters[i + 1]
-        foot = f"# 次回\n\n次回は「[【第{i + 1}回】{chapter_title(nxt)}]({url(nxt)})」について解説します。"
+        foot = f"# 次回\n\n次回は「{entry(i + 1, nxt)}」について解説します。"
         gif = animation(nxt)
         if gif:
             foot += "\n\n" + re.sub(r"!\[([^\]]*)\]\(/images/smabo/([^)\s]+)(?: =(\d+)x)?\)", image, f"![](/images/smabo/{gif})")
         foot += "\n\n"
     foot += "# 目次\n\n" + toc(i)
+    if ch != "introduction":   # 第0回 already shows the whole roadmap in its body
+        # the roadmap with this article highlighted: the site's page-top roadmap (<site page>-rmap-0.png)
+        rmap = next((f for f in (f"{ch}-rmap-0.png", f"{ch.replace('smabo-', 'smabo_', 1)}-rmap-0.png")
+                     if os.path.exists(os.path.join(a.zenn, "images", "smabo", f))), None)
+        if not rmap:
+            raise SystemExit(f"{ch}: no roadmap image <page>-rmap-0.png")
+        foot += "\n\n" + re.sub(r"!\[([^\]]*)\]\(/images/smabo/([^)\s]+)(?: =(\d+)x)?\)", image,
+                                f"![smabo 製作ガイドのロードマップ図（{ROADMAP[ch]} を強調）](/images/smabo/{rmap} =400x)")
 
-    title = f"【{SERIES} 第{i}回】{chapter_title(ch)}"
+    name, tags = ARTICLES[ch]
+    title = f"{name}【{SERIES} 第{i}回】"
     old = front(article_path(ch))
-    fm = {"title": [f"title: '{title}'"], "tags": ["tags:"] + [f"  - {t}" for t in TAGS]}
+    fm = {"title": [f"title: '{title}'"], "tags": ["tags:"] + [f"  - {t}" for t in tags]}
     defaults = {"private": "false", "updated_at": "''", "id": "null", "organization_url_name": "null",
                 "slide": "false", "ignorePublish": "true", "posting_campaign_uuid": "null",
                 "agreed_posting_campaign_term": "false"}
@@ -196,6 +231,8 @@ def convert(i, ch):
     open(article_path(ch), "w").write("---\n" + "\n".join(lines) + "\n---\n" + body + "\n\n" + foot + "\n")
 
 
+if set(ARTICLES) != set(chapters) or set(ROADMAP) != set(chapters):
+    raise SystemExit(f"ARTICLES and the book's chapters differ: {set(ARTICLES) ^ set(chapters)}")
 for i, ch in enumerate(chapters):
     convert(i, ch)
 print("articles:", N)

@@ -12,6 +12,8 @@ python3 tools/from_zenn.py ../zenn-content --qiita-user akinami   # 投稿後: �
 ```
 
 - 記事の .md は手で直さず、Zenn の本を直してから作り直します。
+- 記事のタイトル（「【smabo 製作ガイド 第N回】」の前の部分）とタグは、`tools/from_zenn.py` の `ARTICLES` に書いています。smabo を知らない人にも中身がわかるように、何ができるかと使う技術を書いています。
+- 目次と「次回」は「【第N回】<ロードマップの名前>：<記事のタイトル>」の形です。ロードマップの名前は `tools/from_zenn.py` の `ROADMAP` に書いています（サイトの `public/js/roadmap.js` の絵文字と名前）。第 0 回のロードマップ図で探せるようにするためです。目次の下には、その記事を強調したロードマップ図（サイトの各ガイドの先頭の図、`<ページ>-rmap-0.png`）を置いています（第 0 回は本文に全体の図があるので置きません）。
 - 第 0 回（smabo とは）の本文だけは、Zenn の本ではなく `tools/introduction.md` から作ります。Qiita 向けに書き直したものなので、直すときはこのファイルを直します。
 - 画像は `images/` に置き、GitHub（raw.githubusercontent.com）から表示します。Qiita CLI は画像をアップロードできないためです。このリポジトリは公開にしておく必要があります。
 - 章どうしのリンクは、Qiita の記事に id がまだないときは smabo のサイトの同じガイドへ向けます。投稿して id が付いたら、`--qiita-user` を付けて作り直すと Qiita の記事へのリンクになります。
