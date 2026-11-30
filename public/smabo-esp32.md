@@ -1,13 +1,13 @@
 ---
-title: 'スマホロボットをESP32で制御する【smabo 製作ガイド 第9回】'
+title: スマホロボットをESP32で制御する【smabo 製作ガイド 第9回】
 tags:
   - ESP32
-  - MicroPython
+  - micropython
   - 電子工作
   - IoT
   - ロボット
 private: false
-updated_at: '2026-12-01T07:38:11+09:00'
+updated_at: '2026-12-01T07:40:47+09:00'
 id: 8009a5fc8e4c87c0923c
 organization_url_name: null
 slide: false

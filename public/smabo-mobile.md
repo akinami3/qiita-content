@@ -1,13 +1,13 @@
 ---
-title: 'スマホロボットに移動ロボットの機能を追加する（ttモータ）【smabo 製作ガイド 第12回】'
+title: スマホロボットに移動ロボットの機能を追加する（ttモータ）【smabo 製作ガイド 第12回】
 tags:
   - ESP32
-  - MicroPython
+  - micropython
   - 画像認識
   - ロボット
   - 電子工作
 private: false
-updated_at: '2026-12-01T07:33:51+09:00'
+updated_at: '2026-12-01T07:40:47+09:00'
 id: 9d3b250e8335293094e1
 organization_url_name: null
 slide: false

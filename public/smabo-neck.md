@@ -1,13 +1,13 @@
 ---
-title: 'スマホロボットにサーボモータで首振りさせる（MG996R）【smabo 製作ガイド 第11回】'
+title: スマホロボットにサーボモータで首振りさせる（MG996R）【smabo 製作ガイド 第11回】
 tags:
   - ESP32
-  - MicroPython
+  - micropython
   - サーボモータ
   - 画像認識
   - 電子工作
 private: false
-updated_at: '2026-12-01T07:39:42+09:00'
+updated_at: '2026-12-01T07:40:47+09:00'
 id: 4ead7552bfb257bbf110
 organization_url_name: null
 slide: false
