@@ -19,17 +19,19 @@ agreed_posting_campaign_term: false
 この記事は「smabo 製作ガイド」（全 18 回）の第 1 回です。目次はこの記事の最後にあります。
 :::
 
-この連載は、手のひらサイズのスマホロボット「smabo」の作り方について解説しています。
+# smaboとは
 
-smaboには、以下のような特徴があります。
-- 🧩 各パーツをブロックのように、完全工具不要でつけ外し可能
-- 📱 お手持ちのスマホをロボットのセンサとして使用可能
+smabo（スマボ）は、手のひらサイズのスマホロボットです。
 
-工具不要で組み立て可能なので、初学者の方にもピッタリなロボットです！✨
-
-smabo（スマボ）は、手のひらサイズのスマホロボット（スマートフォンロボット）です。手持ちのスマホが顔とセンサーになり、工具なしでブロックのように組み立てられます。3Dプリント・組み立て・配線・制御の製作ガイドを公開しています。
+::: note info
+smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robot](https://github.com/smabo-smartphone-robot) で公開しています。
+:::
 
 ![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
+
+
+
+smaboには、以下の特徴があります。
 
 ## 工具不要で組み立て
 
@@ -55,32 +57,15 @@ smabo（スマボ）は、手のひらサイズのスマホロボット（スマ
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/ros_nav_plan.gif)
 
-## この連載の進め方
+## ロードマップ
 
 この連載は、以下のロードマップの順番に、smabo の作り方を解説します。
 上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。
 
 <img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/roadmap-all.png" alt="smabo 製作ガイドのロードマップ図" width="400">
 
-最初は「[smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)」から始めます。
+最初は「[smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)」から始めましょう！
 
-## リポジトリ
-
-smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robot](https://github.com/smabo-smartphone-robot) で公開しています。
-
-| リポジトリ | 内容 |
-|---|---|
-| [smabo-brain](https://github.com/smabo-smartphone-robot/smabo-brain) | 中継・処理サーバ |
-| [smabo-web](https://github.com/smabo-smartphone-robot/smabo-web) | 操作・可視化 web アプリ |
-| [smabo-app](https://github.com/smabo-smartphone-robot/smabo-app) | スマホアプリ（顔・センサー・音声） |
-| [smabo-esp32](https://github.com/smabo-smartphone-robot/smabo-esp32) | ESP32 ファームウェア |
-| [smabo-hardware](https://github.com/smabo-smartphone-robot/smabo-hardware) | 3Dモデルと組み立て手順 |
-| [smabo-brain-ros](https://github.com/smabo-smartphone-robot/smabo-brain-ros) | ROS 2 版（ナビゲーション・動作計画） |
-| [smabo-sim](https://github.com/smabo-smartphone-robot/smabo-sim) | シミュレータ |
-| [smabo-protocol](https://github.com/smabo-smartphone-robot/smabo-protocol) | プロトコル定義（各リポジトリの写しを生成） |
-| [smabo-smartphone-robot.github.io](https://github.com/smabo-smartphone-robot/smabo-smartphone-robot.github.io) | 公式サイト（製作ガイド・設計書） |
-
-## 連載の目次
 
 1. [smabo とは](https://smabo-smartphone-robot.github.io/)
 2. [🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
