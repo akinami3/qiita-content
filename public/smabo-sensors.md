@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 6/18】📲 スマホのセンサー'
+title: "【smabo 製作ガイド 6/18】\U0001F4F2 スマホのセンサー"
 tags:
   - ロボット
   - ESP32
@@ -7,11 +7,11 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-01T06:11:09+09:00'
+id: 3333dd5b62a94e1ae08f
 organization_url_name: null
 slide: false
-ignorePublish: true
+ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---

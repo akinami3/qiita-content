@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 11/18】🤏 ハンド'
+title: "【smabo 製作ガイド 11/18】\U0001F90F ハンド"
 tags:
   - ロボット
   - ESP32
@@ -7,11 +7,11 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-01T06:11:35+09:00'
+id: 3b30f1a2910a72b1841e
 organization_url_name: null
 slide: false
-ignorePublish: true
+ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---

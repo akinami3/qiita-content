@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 3/18】🖥️ smabo-web'
+title: "【smabo 製作ガイド 3/18】\U0001F5A5️ smabo-web"
 tags:
   - ロボット
   - ESP32
@@ -7,11 +7,11 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-01T06:11:05+09:00'
+id: a3b9c826f9ed6b93a205
 organization_url_name: null
 slide: false
-ignorePublish: true
+ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---

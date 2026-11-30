@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 12/18】🔄 首振り'
+title: "【smabo 製作ガイド 12/18】\U0001F504 首振り"
 tags:
   - ロボット
   - ESP32
@@ -7,11 +7,11 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-01T06:11:15+09:00'
+id: 4ead7552bfb257bbf110
 organization_url_name: null
 slide: false
-ignorePublish: true
+ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---

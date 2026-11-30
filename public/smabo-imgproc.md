@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 8/18】👁️ 画像処理'
+title: "【smabo 製作ガイド 8/18】\U0001F441️ 画像処理"
 tags:
   - ロボット
   - ESP32
@@ -7,11 +7,11 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-01T06:11:26+09:00'
+id: e29e584ded120b2b9934
 organization_url_name: null
 slide: false
-ignorePublish: true
+ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---

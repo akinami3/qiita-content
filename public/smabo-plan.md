@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 18/18】📐 動作計画'
+title: "【smabo 製作ガイド 18/18】\U0001F4D0 動作計画"
 tags:
   - ロボット
   - ESP32
@@ -7,11 +7,11 @@ tags:
   - Python
   - 3Dプリンタ
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-01T06:11:20+09:00'
+id: 39ab27aa6cb5ad450dc8
 organization_url_name: null
 slide: false
-ignorePublish: true
+ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
