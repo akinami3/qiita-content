@@ -1,5 +1,5 @@
 ---
-title: "【smabo 製作ガイド 18/18】\U0001F4D0 動作計画"
+title: '【smabo 製作ガイド 第17回】📐 動作計画'
 tags:
   - ロボット
   - ESP32
@@ -15,21 +15,19 @@ ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 18 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros
-
-## ロードマップ
-
-本ページは、以下ロードマップ「動作計画」のガイドページです。
-
-また、本ページは「[ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)」「[brain-ros](https://smabo-smartphone-robot.github.io/guides/brainros/)」のガイドを実施している前提で話を進めます。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（動作計画 をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
+
+:::note info
+本ページは「[ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)」「[brain-ros](https://smabo-smartphone-robot.github.io/guides/brainros/)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「動作計画」機能の実装について解説します。
 
@@ -37,8 +35,6 @@ agreed_posting_campaign_term: false
 
 - 動作計画の実施
   ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_real.gif)
-
-![smabo システム構成図（smabo-brain-ros・smabo-esp32 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-sys-1.png)
 
 ## 必要パーツ
 
@@ -72,7 +68,9 @@ agreed_posting_campaign_term: false
 
 ### 起動手順
 
+:::note info
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brain-rosの起動
 
@@ -128,6 +126,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_rest_ping.png)
+<br>
 
 次に、smabo-webの「Motion Plan」タブを開いてください。
 
@@ -157,6 +156,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、
 ここでは、「arm」を選択してください。
 
 ![smabo-webのMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_group_arm.png)
+<br>
 
 次に、ロボットアームの姿勢を設定します。
 
@@ -171,6 +171,7 @@ arm_joint_1〜3を任意の角度に設定してください。
 最初に、「Plan」をクリックすると、ロボットアームが現在姿勢から目標姿勢までに至る動作が計画されます。
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_web.gif)
+<br>
 
 そして、「Execute」をクリックすると、実際のsmaboのアームがPlanで計画した内容に従って、動作することを確認できます。
 
@@ -178,12 +179,23 @@ arm_joint_1〜3を任意の角度に設定してください。
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_real.gif)
 
-## 次回
+# 目次
 
-本ページは、ロードマップ上の終着点のひとつです。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-rmap-2.png" alt="smabo 製作ガイドのロードマップ図（動作計画 をハイライト）" width="400">
-
----
-
-前の回: [🗺️ ナビゲーション](https://smabo-smartphone-robot.github.io/guides/nav/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- 【第1回】[🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- 【第4回】[😊 smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- 【第7回】[👁️ 画像処理](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- 【第8回】[🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- 【第9回】[🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第10回】[🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第13回】[🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- 【第16回】[🗺️ ナビゲーション](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- **【第17回】📐 動作計画（この記事）**

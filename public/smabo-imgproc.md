@@ -1,5 +1,5 @@
 ---
-title: "【smabo 製作ガイド 8/18】\U0001F441️ 画像処理"
+title: '【smabo 製作ガイド 第7回】👁️ 画像処理'
 tags:
   - ロボット
   - ESP32
@@ -15,21 +15,19 @@ ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 8 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-スマホのカメラ映像を smabo-brain で画像認識（ARマーカー・色・顔・QR）し、認識結果をもとに smabo の目やサーボ、走行を制御します。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「画像処理」のガイドページです。
-
-また、本ページは「[smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)」と「[smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)」のガイドを実施している前提で話を進めます。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（画像処理 をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
+
+:::note info
+本ページは「[smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)」と「[smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「画像処理機能」について解説します。
 
@@ -39,8 +37,6 @@ agreed_posting_campaign_term: false
   - 識別結果をもとにsmaboの目を制御
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/img_proc_smabo_web.gif)
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_control_img_proc.gif)
-
-![smabo システム構成図（画像処理 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-sys-1.png)
 
 ## 必要パーツ
 
@@ -66,7 +62,9 @@ agreed_posting_campaign_term: false
 
 ### 起動手順
 
+:::note info
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -104,6 +102,7 @@ smabo-webアクセス時に、右下に「Brain connected」と表示されれ�
 smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
 
 ![smabo-appの「Brain connected」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_brain_connected.png)
+<br>
 
 その後、smabo-webの「Vision」タブを開いてください。
 
@@ -112,6 +111,7 @@ smabo-appを起動し、しばらくして「Brain connected」と表示され�
 smabo-webの「Vision」タブにて画像認識に関する設定が可能で、「Detection」の「Enabled」を有効化することで、画像認識機能を有効化できます。
 
 ![smabo-webのVisionタブで画像認識を有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_vision_detection.png)
+<br>
 
 画像認識はいくつかの種類が用意してあり、「Mode」を変更することで、以下の物体を認識可能です。
 - ARマーカー
@@ -120,6 +120,7 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 - QRコード
 
 ![画像認識モードの選択（ARマーカー・色・顔・QRコード）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_vision_mode.png)
+<br>
 
 なお、Min sizeを設定することで
 - 画像内で認識対象とする物体の最小サイズ（このサイズ以上の物体は認識対象とする）
@@ -138,6 +139,7 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 します。
 
 ![認識した物体の座標をもとに制御するBehaviors設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_vision_behaviors.png)
+<br>
 
 制御の種類としては、以下になります。
 - 目の制御
@@ -145,16 +147,17 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 - サーボの制御
   - 認識した物体に追従するようにサーボが動作
   - 左右方向、上下方向それぞれにサーボを設定可能
-  - 詳細は「[首振り](https://smabo-smartphone-robot.github.io/guides/neck/)」にて解説
+  - 詳細は「[首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)」にて解説
 - 二輪駆動ロボットの制御
   - 認識した物体を追従するようにロボットを制御
   - 物体のサイズが、target sizeに設定されたサイズを維持するように、ロボットが前進、後退
-  - 詳細は、「[移動ロボット](https://smabo-smartphone-robot.github.io/guides/mobile/)」にて解説
+  - 詳細は、「[移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)」にて解説
 
 例えば、「目の制御」の場合、
 - smabo-appの顔のモードを「Follow」に
 
 ![smabo-appの顔のモードを「Follow」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_eye_follow_mode.png)
+<br>
 
 設定します。
 
@@ -162,17 +165,29 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_control_img_proc.gif)
 
-## 次回
+# 次回
 
-次回は、以下ロードマップの
+次回は「[【第8回】🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)」について解説します。
 
-- [ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_base_v2.gif)
 
-について解説します。
+# 目次
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-rmap-2.png" alt="smabo 製作ガイドのロードマップ図（次回：ベースパーツの作成 をハイライト）" width="400">
-
----
-
-前の回: [🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)  
-次の回: [🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- 【第1回】[🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- 【第4回】[😊 smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- **【第7回】👁️ 画像処理（この記事）**
+- 【第8回】[🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- 【第9回】[🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第10回】[🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第13回】[🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- 【第16回】[🗺️ ナビゲーション](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第17回】[📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)

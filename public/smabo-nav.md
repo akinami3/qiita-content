@@ -1,5 +1,5 @@
 ---
-title: "【smabo 製作ガイド 17/18】\U0001F5FA️ ナビゲーション"
+title: '【smabo 製作ガイド 第16回】🗺️ ナビゲーション'
 tags:
   - ロボット
   - ESP32
@@ -15,21 +15,19 @@ ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 17 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros
-
-## ロードマップ
-
-本ページは、以下ロードマップ「ナビゲーション」のガイドページです。
-
-また、本ページは「[エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)」「[brain-ros](https://smabo-smartphone-robot.github.io/guides/brainros/)」のガイドを実施している前提で話を進めます。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（ナビゲーション をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
+
+:::note info
+本ページは「[エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)」「[brain-ros](https://smabo-smartphone-robot.github.io/guides/brainros/)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「ナビゲーション」機能の実装について解説します。
 
@@ -39,8 +37,6 @@ agreed_posting_campaign_term: false
     ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_real.gif)
 - ナビゲーションの実施
     ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_goal_real.gif)
-
-![smabo システム構成図（smabo-brain-ros・smabo-esp32 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav-sys-1.png)
 
 ## 必要パーツ
 
@@ -168,7 +164,9 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 
 ### 起動手順
 
+:::note info
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brain-rosの起動
 
@@ -224,6 +222,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_rest_ping.png)
+<br>
 
 次に、smabo-webの「Config」タブにて
 
@@ -239,11 +238,13 @@ SLAMの手順を説明します。
 smabo-webの「Navigation/SLAM」タブにて、「Start SLAM」をクリックします。
 
 ![smabo-webのNavigation/SLAMタブ。「Start SLAM」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_start.png)
+<br>
 
 「Drive」タブにて、コントローラーでsmaboを操作して、地図を作成します。
   - 左右に「Drive」タブと「Navigation」タブを並べると、smaboを操作しながら、地図の作成状況を確認できます。
 
 ![左側に「Drive」タブ、右側に「Navigation」タブを並べ、Viewに作成途中の地図が表示されている画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_drive_split.png)
+<br>
 
 地図が完成したら、任意の地図名を入力して「Save」をクリックします。
 
@@ -256,10 +257,12 @@ smabo-webの「Navigation/SLAM」タブにて、「Start SLAM」をクリック�
 smabo-webの「Navigation/Navigation」タブにて、先ほど作成したマップを選択し、「Start Navigation」をクリックします。
 
 ![smabo-webのNavigation/Navigationタブ。マップ名の選択欄と「Start Navigation」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_nav_start.png)
+<br>
 
 「View」の「Nav2 Goal」ボタンをクリックします。
 
 ![smabo-webのNavigationタブ。Viewの「Nav2 Goal」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_goal_button.png)
+<br>
 
 地図上の任意の位置を指定すると、そこに向かってsmaboが走行を開始します。
   - 矢印の位置：ゴール位置
@@ -275,13 +278,29 @@ smabo-webの「Navigation/Navigation」タブにて、先ほど作成したマ�
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_goal_real.gif)
 
-## 次回
+# 次回
 
-本ページは、ロードマップ上の終着点のひとつです。
+次回は「[【第17回】📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)」について解説します。
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav-rmap-3.png" alt="smabo 製作ガイドのロードマップ図（ナビゲーション をハイライト）" width="400">
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_real.gif)
 
----
+# 目次
 
-前の回: [🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)  
-次の回: [📐 動作計画](https://smabo-smartphone-robot.github.io/guides/plan/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- 【第1回】[🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- 【第4回】[😊 smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- 【第7回】[👁️ 画像処理](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- 【第8回】[🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- 【第9回】[🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第10回】[🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第13回】[🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- **【第16回】🗺️ ナビゲーション（この記事）**
+- 【第17回】[📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)

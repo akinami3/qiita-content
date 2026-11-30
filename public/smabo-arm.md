@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 14/18】🦾 ロボットアーム'
+title: '【smabo 製作ガイド 第13回】🦾 ロボットアーム'
 tags:
   - ロボット
   - ESP32
@@ -15,21 +15,19 @@ ignorePublish: true
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 14 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-必要な構成：smabo-app + smabo-esp32
-
-## ロードマップ
-
-本ページは、以下ロードマップ「ロボットアーム」のガイドページです。
-
-また、本ページは「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のガイドを実施している前提で話を進めます。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（ロボットアーム をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
+
+:::note info
+本ページは「[smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「ロボットアーム機能」について解説します。
 
@@ -39,7 +37,7 @@ agreed_posting_campaign_term: false
 
 ## 必要パーツ
 
-「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のパーツに加えて、以下のパーツが必要です。
+「[smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のパーツに加えて、以下のパーツが必要です。
 
 | 部品名 | 商品URL | 備考 |
 | --- | --- | --- |
@@ -114,20 +112,24 @@ agreed_posting_campaign_term: false
 
 なお、各関節の可動範囲は下動画のようになるため、参考にしながら組み立ててください。
 ![ロボットアーム 可動範囲](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_arm_joint_range.gif)
+<br>
 
 下図のように「sg90_1_L」と「sg90_1_R」でsg90を固定し、ボディに取り付けます。
 （凹んでいる部分に、ケーブルが通るように取り付けてください）
 
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_assemble_sg90_1.webp)
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_assemble_sg90_1_body.webp)
+<br>
 
 smaboの背面に設置されていたpca9685のサーボモータドライバを、「pca9685_stopper_l.stl」「pca9685_stopper_r_top.stl × 2」でsmaboの上部に付け替えます（ケーブルの長さが足りないため）。
 
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_assemble_pca9685_top.webp)
+<br>
 
 「sg90_2」を上から被せてホーンをはめ込みます（工具不要でも組み立て可能ですが、SG90に付属のネジでホーンとサーボを固定してもOKです）。
 
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_assemble_sg90_2.webp)
+<br>
 
 アームの本体部分を組み立てます。
 「sg90_3_concave」と「sg90_3_convex」、「sg90_4_concave」と「sg90_4_convex」、「sg90_5_concave」と「sg90_5_convex」をそれぞれ組み合わせて、アームの本体部分を作ります。
@@ -135,11 +137,13 @@ smaboの背面に設置されていたpca9685のサーボモータドライバ�
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_assemble_sg90_3.webp)
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_assemble_sg90_4.webp)
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_assemble_sg90_5.webp)
+<br>
 
 ハンドを取り付けます。
 「sg90_5_hand」を取り付けます。
 
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_assemble_hand.webp)
+<br>
 
 最後に、ボディにアームを取り付けます。
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_complete.webp)
@@ -201,7 +205,9 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 
 ### 起動手順
 
+:::note info
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -273,22 +279,35 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 に設定してください。
 
 ![alt text](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_servo_mode_manual.webp)
+<br>
 
 「Servo」タブで各サーボの角度を変更すると、それに合わせてアームが動作します。
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_arm_manual.gif)
 
-## 次回
+# 次回
 
-次回は、以下ロードマップの
+次回は「[【第14回】⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)」について解説します。
 
-- [動作計画](https://smabo-smartphone-robot.github.io/guides/plan/)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_drive_real.gif)
 
-について解説します。
+# 目次
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm-rmap-3.png" alt="smabo 製作ガイドのロードマップ図（次回：動作計画 をハイライト）" width="400">
-
----
-
-前の回: [🚗 移動ロボット](https://smabo-smartphone-robot.github.io/guides/mobile/)  
-次の回: [⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- 【第1回】[🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- 【第4回】[😊 smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- 【第7回】[👁️ 画像処理](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- 【第8回】[🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- 【第9回】[🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第10回】[🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- **【第13回】🦾 ロボットアーム（この記事）**
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- 【第16回】[🗺️ ナビゲーション](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第17回】[📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)

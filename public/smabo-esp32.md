@@ -1,5 +1,5 @@
 ---
-title: "【smabo 製作ガイド 10/18】\U0001F50C smabo-esp32"
+title: '【smabo 製作ガイド 第9回】🔌 smabo-esp32'
 tags:
   - ロボット
   - ESP32
@@ -15,21 +15,19 @@ ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 10 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-アクチュエータの制御とセンサ値の取得を担う smabo-esp32 をセットアップし、必要パーツの印刷・配線・動作確認までを行います。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「smabo-esp32」のガイドページです。
-
-また、本ページは「[ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)」のガイドを実施している前提で話を進めます。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-esp32-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（smabo-esp32 をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
+
+:::note info
+本ページは「[ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「smabo-esp32」のセットアップ手順について解説します。
 
@@ -111,6 +109,7 @@ smaboでは、
 ※ 左側を3.3Vにするのは、ESP32の信号ピン（3.3V系）に、3.3Vより高い電圧の信号が入らないようにするためです。
 
 ![ブレッドボードの電源レーン（左側が3.3V、右側が6V）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_breadboard_power_rails_v2.png)
+<br>
 
 そのため、真ん中のジャンプワイヤーは外してください。
 
@@ -122,10 +121,12 @@ smaboでは、
 ブレッドボードの裏面を見てみると、金属の棒が固定してあることがわかります。
 
 <img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_breadboard_back.png" alt="" width="300">
+<br>
 
 そのため、「同じ棒と繋がっている穴」に、複数のジャンプワイヤーを刺した場合、それらは回路的に繋がることになります。
 
 ![ブレッドボード上で回路が繋がる穴の並び](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_breadboard_connection.png)
+<br>
 
 特に、SAD101の場合
 - +極のみ真ん中で途切れていて左右に分かれている
@@ -215,6 +216,7 @@ https://thonny.org/
 ESP32とパソコンをUSBケーブルで接続した状態で、右下のボタンをクリックし「MicroPython(ESP32)」を選択します。
 
 ![ThonnyでインタプリタにMicroPython(ESP32)を選択](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_thonny_select_interpreter.jpg)
+<br>
 
 その後、「smabo-esp32」内のpythonファイルを全て選択した状態で右クリックし、「/にアップロード」を選択すると、esp32に書き込まれます。
 
@@ -227,6 +229,7 @@ ESP32とパソコンをUSBケーブルで接続した状態で、右下のボタ
 configsディレクトリからお手持ちのesp32の種類にあったjsonファイルを選択し、「config.json」という名前でコピーを作成します。
 
 ![設定ファイルをコピーしてconfig.jsonを作成](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_config_copy.jpg)
+<br>
 
 以下項目を、環境に応じて記載してください。
 - `wifi/ssid`：接続ネットワークのSSID
@@ -248,6 +251,7 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 :::
 
 ![config.jsonにWi-FiのSSID・パスワード・IPアドレスを設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_config_wifi_ip.jpg)
+<br>
 
 設定の記入が完了したら、ソースコードの時と同様に、config.jsonをesp32へ書き込みます。
 
@@ -257,7 +261,9 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 
 ### 起動手順
 
+:::note info
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -307,24 +313,33 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_rest_ping.png)
+<br>
 
 各種プログラムの起動、通信が確認できればOKです。
 
-## 次回
+# 次回
 
-次回は、以下ロードマップの
+次回は「[【第10回】🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)」について解説します。
 
-- [ハンド](https://smabo-smartphone-robot.github.io/guides/hand/)
-- [首振り](https://smabo-smartphone-robot.github.io/guides/neck/)
-- [移動ロボット](https://smabo-smartphone-robot.github.io/guides/mobile/)
-- [ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
-- [smabo-brain-ros](https://smabo-smartphone-robot.github.io/guides/brainros/)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand_manual.gif)
 
-について解説します。
+# 目次
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-esp32-rmap-3.png" alt="smabo 製作ガイドのロードマップ図（次回：ハンド・首振り・移動ロボット・ロボットアーム・smabo-brain-ros を交互にハイライト）" width="400">
-
----
-
-前の回: [🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)  
-次の回: [🤏 ハンド](https://smabo-smartphone-robot.github.io/guides/hand/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- 【第1回】[🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- 【第4回】[😊 smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- 【第7回】[👁️ 画像処理](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- 【第8回】[🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- **【第9回】🔌 smabo-esp32（この記事）**
+- 【第10回】[🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第13回】[🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- 【第16回】[🗺️ ナビゲーション](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第17回】[📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)

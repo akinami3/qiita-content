@@ -4,14 +4,15 @@ Qiita の記事を [Qiita CLI](https://github.com/increments/qiita-cli) で管�
 
 ## smabo 製作ガイド（`public/smabo-*.md`）
 
-Zenn の本「smabo-robot-guide」（非公開のリポジトリ zenn-content）から、`tools/from_zenn.py` で作っています。Qiita には本がないので、1 章を 1 記事にし、各記事に連載の何回目か・前後の回・目次へのリンクを付けています。
+Zenn の本「smabo-robot-guide」（非公開のリポジトリ zenn-content）から、`tools/from_zenn.py` で作っています。Qiita には本がないので、1 章を 1 記事にしています。記事は第 0 回（smabo とは）から第 17 回までです。第 1 回からの記事は「概要」から始まります。どの記事も、最後に前回・次回へのリンクと連載の目次を付けています。
 
 ```bash
 python3 tools/from_zenn.py ../zenn-content                       # 記事を作る・作り直す
-python3 tools/from_zenn.py ../zenn-content --qiita-user <ユーザー名>   # 投稿後: 記事どうしのリンクを Qiita に向ける
+python3 tools/from_zenn.py ../zenn-content --qiita-user akinami   # 投稿後: 記事どうしのリンクを Qiita に向ける
 ```
 
 - 記事の .md は手で直さず、Zenn の本を直してから作り直します。
+- 第 0 回（smabo とは）の本文だけは、Zenn の本ではなく `tools/introduction.md` から作ります。Qiita 向けに書き直したものなので、直すときはこのファイルを直します。
 - 画像は `images/` に置き、GitHub（raw.githubusercontent.com）から表示します。Qiita CLI は画像をアップロードできないためです。このリポジトリは公開にしておく必要があります。
 - 章どうしのリンクは、Qiita の記事に id がまだないときは smabo のサイトの同じガイドへ向けます。投稿して id が付いたら、`--qiita-user` を付けて作り直すと Qiita の記事へのリンクになります。
 - 作り直しても、front matter の `id`・`updated_at`・`private`・`ignorePublish` などはそのまま残します。

@@ -1,5 +1,5 @@
 ---
-title: "【smabo 製作ガイド 11/18】\U0001F90F ハンド"
+title: '【smabo 製作ガイド 第10回】🤏 ハンド'
 tags:
   - ロボット
   - ESP32
@@ -15,21 +15,19 @@ ignorePublish: false
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 11 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-ハンドのコントローラー制御とランダム制御を実装します。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「ハンド」のガイドページです。
-
-また、本ページは「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のガイドを実施している前提で話を進めます。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（ハンド をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
+
+:::note info
+本ページは「[smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「ハンド機能」について解説します。
 
@@ -40,11 +38,9 @@ agreed_posting_campaign_term: false
 - ハンドのランダム制御
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand_random.gif)
 
-![smabo システム構成図（smabo-web・smabo-brain・smabo-esp32 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-sys-1.png)
-
 ## 必要パーツ
 
-「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のパーツに加えて、以下のパーツが必要です。
+「[smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のパーツに加えて、以下のパーツが必要です。
 
 | 部品名 | 商品URL | 備考 |
 | --- | --- | --- |
@@ -96,10 +92,12 @@ agreed_posting_campaign_term: false
 
 なお、各ハンドの可動範囲は下動画のようになるため、参考にしながら組み立ててください。
 ![ハンド 可動範囲](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_hand_joint_range.gif)
+<br>
 
 最初に、下図のように「sg90_plate_1」と「sg90_plate_2」でsg90を固定し、ボディに取り付けます。
 ![sg90_plateでSG90サーボを固定する手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_create_1.jpg)
 ![SG90サーボを固定したハンドパーツをボディに取り付ける手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_create_2.jpg)
+<br>
 
 そして、sg90_baseを上から被せてホーンをはめ込みます（工具不要でも組み立て可能ですが、SG90に付属のネジでホーンとサーボを固定してもOKです）。
 ![sg90_baseを上からスライドさせてサーボホーンにはめる](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_create_3.jpg)
@@ -164,7 +162,9 @@ SG90のケーブルは、smabo背面右下の隙間から通す形でPCA9685に�
 
 ### 起動手順
 
+:::note info
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -214,6 +214,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_rest_ping.png)
+<br>
 
 その後、smabo-webの「Config」タブを開いてください。
 
@@ -227,6 +228,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 にします。
 
 ![smabo-webのConfigでright_handのinverseを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_servo_inverse.png)
+<br>
 
 次に、
 - 「left_hand」「right_hand」を有効化
@@ -246,6 +248,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 に設定してください。
 
 ![ハンドのサーボのmodeをmanualに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_mode_manual.png)
+<br>
 
 「Servo」タブで各サーボの角度を変更すると、それに合わせて左右の腕が動作します。
 
@@ -280,17 +283,29 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand_random.gif)
 
-## 次回
+# 次回
 
-本ページは、ロードマップの終端の1つです。
+次回は「[【第11回】🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)」について解説します。
 
-smaboには、他にも様々な機能があります。
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck_manual.gif)
 
-他にも試したい機能がある場合は、ロードマップからお好きなページをご覧ください。
+# 目次
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-rmap-4.png" alt="smabo 製作ガイドのロードマップ図（次回）" width="400">
-
----
-
-前の回: [🔌 smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)  
-次の回: [🔄 首振り](https://smabo-smartphone-robot.github.io/guides/neck/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- 【第1回】[🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- 【第4回】[😊 smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- 【第7回】[👁️ 画像処理](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- 【第8回】[🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- 【第9回】[🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- **【第10回】🤏 ハンド（この記事）**
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第13回】[🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- 【第16回】[🗺️ ナビゲーション](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第17回】[📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)

@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 5/18】😊 smaboの顔'
+title: '【smabo 製作ガイド 第4回】😊 smaboの顔'
 tags:
   - ロボット
   - ESP32
@@ -15,21 +15,19 @@ ignorePublish: true
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 5 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-スマホ画面に表示される smabo の顔をカスタマイズし、表情の変更やコントローラーでの視線操作を行います。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「smaboの顔」のガイドページです。
-
-また、本ページは「smabo-app」のガイドを実施している前提で話を進めます。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_face-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（smaboの顔 をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
+
+:::note info
+本ページは「[smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「smaboの顔機能」について解説します。
 
@@ -40,8 +38,6 @@ agreed_posting_campaign_term: false
 
 - smabo-webから、smaboの目をコントロール
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_control_manual.gif)
-
-![smabo システム構成図（smaboの顔 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_face-sys-1.png)
 
 ## 必要パーツ
 
@@ -71,7 +67,9 @@ agreed_posting_campaign_term: false
 
 ### 起動手順
 
+:::note info
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -109,6 +107,7 @@ smabo-webアクセス時に、右下に「Brain connected」と表示されれ�
 smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
 
 ![smabo-appの「Brain connected」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_brain_connected.png)
+<br>
 
 その後、smabo-webの「Face」タブを開いてください。
 
@@ -117,6 +116,7 @@ smabo-appを起動し、しばらくして「Brain connected」と表示され�
 smaboの顔は、「Face Settings」から設定を変更できます。
 
 ![smabo-appの「Face Settings」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_face_settings_button.png)
+<br>
 
 設定では「目の大きさ」「目の種類」「背景色の変更」などができます。
 
@@ -133,22 +133,35 @@ smabo-webの「Face」タブの「Expression」で表情の名前（smabo-appの
 smaboの目はデフォルトでは、ランダムに動きますが、モードを「Follow」に変更すると、外部からの通信により自由に動かすことができます。
 
 ![smabo-appの顔のモードを「Follow」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_eye_follow_mode.png)
+<br>
 
 例えば、smabo-webの「Face」タブの「Gaze control」でコントローラを操作すると、それに合わせて目が動くことが確認できます。
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_control_manual.gif)
 
-## 次回
+# 次回
 
-次回は、以下ロードマップの
+次回は「[【第5回】📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)」について解説します。
 
-- [ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-web-sensor.gif)
 
-について解説します。
+# 目次
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_face-rmap-2.png" alt="smabo 製作ガイドのロードマップ図（次回：ベースパーツの作成 をハイライト）" width="400">
-
----
-
-前の回: [📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)  
-次の回: [📲 スマホのセンサー](https://smabo-smartphone-robot.github.io/guides/smabo_sensors/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- 【第1回】[🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- **【第4回】😊 smaboの顔（この記事）**
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- 【第7回】[👁️ 画像処理](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- 【第8回】[🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- 【第9回】[🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第10回】[🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第13回】[🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- 【第16回】[🗺️ ナビゲーション](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第17回】[📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)

@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 2/18】🧠 smabo-brain'
+title: '【smabo 製作ガイド 第1回】🧠 smabo-brain'
 tags:
   - ロボット
   - ESP32
@@ -15,17 +15,13 @@ ignorePublish: true
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 2 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-各コンポーネントを中継するハブと、画像処理・AIなどの高度な処理を担う「smabo-brain」をセットアップします。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「smabo-brain」のガイドページです。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-brain-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（smabo-brain をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
 
@@ -120,6 +116,7 @@ https://code.visualstudio.com
 画面下部の「TERMINAL」というタブがターミナルになります。
 
 ![VS Code下部のTERMINALタブ](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/vscode_terminal.png)
+<br>
 
 以降、コマンドの記載がある際は、こちらのタブにて、コマンドを入力してください。
 
@@ -163,10 +160,12 @@ WSLのインストールが完了したら、VSCodeにて以下の拡張機能�
 2. 「Connect to WSL」をクリックしてください。
 
 ![VS Codeの「Connect to WSL」を選択してWSLに接続](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/connect_wsl.jpg)
+<br>
 
 画面左下に「WSL：Ubuntu」と表示されていればOKです。ここで、画面下部の「TERMINAL」というタブがターミナルになります。
 
 ![WSLに接続したVS CodeのTERMINALタブ](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/wsl_terminal.png)
+<br>
 
 以降、コマンドの記載がある際は、こちらにコマンドを入力してください。
 
@@ -200,7 +199,9 @@ pip3 install -r requirements.txt
 
 ### 起動手順
 
+:::note info
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -216,17 +217,27 @@ python3 -m brain
 
 エラーが発生せずに、起動が完了すればOKです。
 
-## 次回
+# 次回
 
-次回は、以下ロードマップの
+次回は「[【第2回】🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)」について解説します。
 
-- [smabo-web](https://smabo-smartphone-robot.github.io/guides/smabo-web/)
+# 目次
 
-について解説します。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-brain-rmap-2.png" alt="smabo 製作ガイドのロードマップ図（次回：smabo-web をハイライト）" width="400">
-
----
-
-前の回: [smabo とは](https://smabo-smartphone-robot.github.io/)  
-次の回: [🖥️ smabo-web](https://smabo-smartphone-robot.github.io/guides/smabo-web/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- **【第1回】🧠 smabo-brain（この記事）**
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- 【第4回】[😊 smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- 【第7回】[👁️ 画像処理](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- 【第8回】[🧩 ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- 【第9回】[🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第10回】[🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第13回】[🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- 【第16回】[🗺️ ナビゲーション](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第17回】[📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)

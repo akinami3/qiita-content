@@ -1,5 +1,5 @@
 ---
-title: '【smabo 製作ガイド 9/18】🧩 ベースパーツの作成'
+title: '【smabo 製作ガイド 第8回】🧩 ベースパーツの作成'
 tags:
   - ロボット
   - ESP32
@@ -15,21 +15,19 @@ ignorePublish: true
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
+本記事は、スマホロボット「smabo」の制作ガイドです
+
 :::note info
-この記事は「smabo 製作ガイド」（全 18 回）の第 9 回です。[目次](https://smabo-smartphone-robot.github.io/)
+初回記事：[【第0回】smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
 :::
 
-自分のスマホに合わせて固定用パーツを調整し、ベースパーツを3Dプリントして組み立てます。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「ベースパーツの作成」のガイドページです。
-
-また、本ページは「[smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)」のガイドを実施している前提で話を進めます。
-
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（ベースパーツの作成をハイライト）" width="400">
+![手のひらサイズのスマホロボット smabo（スマボ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hero_jp.webp)
 
 ## 概要
+
+:::note info
+本ページは「[smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「ベースパーツの作成」手順について解説します。
 
@@ -111,23 +109,29 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 左側タブの「Upload」をクリックします。
 ![Fusionの左側タブの「Upload」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_fusion_upload.jpg)
+<br>
 
 「Select Files」をクリックします。
 ![Fusionのアップロード画面の「Select Files」](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_fusion_select_files.jpg)
+<br>
 
 「smartphone_long_width_75_height_11.step」を選択します。
 ![smartphone_long_width_75_height_11.stepを選択する画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_fusion_select_long_step.jpg)
+<br>
 
 インポートが完了したら、smartphone_long_width_75_height_11を開きます。
 
 外側面を選択した状態で「Extrude」をクリックします。
 ![Fusionでスマホ長手方向の外側面を選択してExtrude](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_long_outer_extrude.jpg)
+<br>
 
 長さを「スマホの長手方向/2」 + 3 + 1 に設定します。
 ![外側面のExtrude長さを「スマホの長手方向/2 + 3 + 1」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_long_outer_length.jpg)
+<br>
 
 同様に内側面を選択した状態で「Extrude」をクリックします。
 ![Fusionでスマホ長手方向の内側面をExtrudeしてサイズを合わせる](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_long_inner_extrude.jpg)
+<br>
 
 長さを「スマホの長手方向/2」 +  1 に設定します。
 ![内側面のExtrude長さを「スマホの長手方向/2 + 1」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_long_inner_length.jpg)
@@ -143,12 +147,15 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 上面を選択し、「Extrude」をクリックします。
 ![Fusionで上面を選択してExtrude](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_long_top_extrude.jpg)
+<br>
 
 長さを「スマホの厚さ」+ 1 + 3 に設定します。
 ![上面のExtrude長さを「スマホの厚さ + 1 + 3」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_long_top_length.jpg)
+<br>
 
 下面を選択し、「Extrude」をクリックします。
 ![Fusionで下面を選択してExtrude](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_long_bottom_extrude.jpg)
+<br>
 
 長さを「スマホの厚さ」+ 1 に設定します。
 ![下面のExtrude長さを「スマホの厚さ + 1」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_long_bottom_length.jpg)
@@ -187,6 +194,7 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 左上から「File」->「Export」を選択します。
 ![Fusionの「File」→「Export」メニュー](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_fusion_export_menu.jpg)
+<br>
 
 それぞれ、以下のように設定し「Export」を選択し、ファイルをエクスポートします。
 - Name：任意の名称
@@ -293,17 +301,29 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 今回、動作手順はありません。
 
-## 次回
+# 次回
 
-次回は、以下ロードマップの
+次回は「[【第9回】🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」について解説します。
 
-- [smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_base_bread_board_v2.gif)
 
-について解説します。
+# 目次
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base-rmap-3.png" alt="smabo 製作ガイドのロードマップ図（次回：smabo-esp32 をハイライト）" width="400">
-
----
-
-前の回: [👁️ 画像処理](https://smabo-smartphone-robot.github.io/guides/imgproc/)  
-次の回: [🔌 smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)
+- 【第0回】[smabo とは](https://qiita.com/akinami/items/b44221262da27618e3b2)
+- 【第1回】[🧠 smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)
+- 【第2回】[🖥️ smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
+- 【第3回】[📱 smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- 【第4回】[😊 smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
+- 【第5回】[📲 スマホのセンサー](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第6回】[🎤 音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
+- 【第7回】[👁️ 画像処理](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- **【第8回】🧩 ベースパーツの作成（この記事）**
+- 【第9回】[🔌 smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第10回】[🤏 ハンド](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第11回】[🔄 首振り](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第12回】[🚗 移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第13回】[🦾 ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
+- 【第14回】[⚙️ エンコーダ付移動ロボット](https://smabo-smartphone-robot.github.io/guides/encmobile/)
+- 【第15回】[🤖 brain-ros（セットアップ・概要）](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- 【第16回】[🗺️ ナビゲーション](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第17回】[📐 動作計画](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
