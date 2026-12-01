@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットに音声認識と発話をさせる【smabo 製作ガイド 第6回】'
+title: スマホロボットに音声認識と発話をさせる【smabo 製作ガイド 第6回】
 tags:
   - 音声認識
   - Flutter
@@ -7,7 +7,7 @@ tags:
   - ロボット
   - 個人開発
 private: false
-updated_at: '2026-12-02T08:31:18+09:00'
+updated_at: '2026-12-02T08:35:19+09:00'
 id: 8571bc36d3df62abb17b
 organization_url_name: null
 slide: false

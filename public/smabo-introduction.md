@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット【smabo 製作ガイド 第0回】'
+title: スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット【smabo 製作ガイド 第0回】
 tags:
   - ロボット
   - 3Dプリンタ
@@ -7,7 +7,7 @@ tags:
   - ESP32
   - 個人開発
 private: false
-updated_at: '2026-12-01T07:33:51+09:00'
+updated_at: '2026-12-02T08:35:19+09:00'
 id: b44221262da27618e3b2
 organization_url_name: null
 slide: false

@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットの自己位置をオドメトリで推定する（DG01D-E）【smabo 製作ガイド 第14回】'
+title: スマホロボットの自己位置をオドメトリで推定する（DG01D-E）【smabo 製作ガイド 第14回】
 tags:
   - ESP32
   - micropython
@@ -7,7 +7,7 @@ tags:
   - ロボット
   - 電子工作
 private: false
-updated_at: '2026-12-02T08:30:58+09:00'
+updated_at: '2026-12-02T08:35:19+09:00'
 id: 47708de06c6ee99c257a
 organization_url_name: null
 slide: false

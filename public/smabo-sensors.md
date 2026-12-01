@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットのセンサ情報を可視化する【smabo 製作ガイド 第5回】'
+title: スマホロボットのセンサ情報を可視化する【smabo 製作ガイド 第5回】
 tags:
   - Flutter
   - スマートフォン
@@ -7,7 +7,7 @@ tags:
   - ロボット
   - 個人開発
 private: false
-updated_at: '2026-12-01T07:33:51+09:00'
+updated_at: '2026-12-02T08:35:19+09:00'
 id: 3333dd5b62a94e1ae08f
 organization_url_name: null
 slide: false

@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットにスマホのカメラで物体を認識させる【smabo 製作ガイド 第7回】'
+title: スマホロボットにスマホのカメラで物体を認識させる【smabo 製作ガイド 第7回】
 tags:
   - 画像認識
   - Python
@@ -7,7 +7,7 @@ tags:
   - ロボット
   - 個人開発
 private: false
-updated_at: '2026-12-01T07:38:11+09:00'
+updated_at: '2026-12-02T08:35:19+09:00'
 id: e29e584ded120b2b9934
 organization_url_name: null
 slide: false

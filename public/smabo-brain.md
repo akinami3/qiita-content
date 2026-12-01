@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットの頭脳を作る【smabo 製作ガイド 第1回】'
+title: スマホロボットの頭脳を作る【smabo 製作ガイド 第1回】
 tags:
   - Python
   - RaspberryPi
@@ -7,7 +7,7 @@ tags:
   - websocket
   - 個人開発
 private: false
-updated_at: '2026-12-02T08:31:09+09:00'
+updated_at: '2026-12-02T08:35:19+09:00'
 id: db33cf44c8cc83650508
 organization_url_name: null
 slide: false
