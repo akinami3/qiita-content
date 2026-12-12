@@ -1,5 +1,5 @@
 ---
-title: スマホロボットの土台を3Dプリントする【smabo 製作ガイド 第7回】
+title: 'スマホロボットの土台を3Dプリントする【smabo 製作ガイド 第7回】'
 tags:
   - 3Dプリンタ
   - Fusion360
@@ -297,4 +297,4 @@ smaboでは、スマートフォンを固定することができますが、ス
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base-rmap-0_v2.png" alt="smabo 製作ガイドのロードマップ図（🧩 ベースパーツの作成 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base-rmap-0_v3.png" alt="smabo 製作ガイドのロードマップ図（🧩 ベースパーツの作成 を強調）" width="400">

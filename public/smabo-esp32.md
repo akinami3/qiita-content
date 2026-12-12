@@ -1,5 +1,5 @@
 ---
-title: スマホロボットをESP32で制御する【smabo 製作ガイド 第8回】
+title: 'スマホロボットをESP32で制御する【smabo 製作ガイド 第8回】'
 tags:
   - ESP32
   - micropython
@@ -36,7 +36,7 @@ smabo-esp32は
 
 の役割を担います。
 
-![smabo システム構成図（smabo-esp32 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-esp32-sys-1_v2.png)
+![smabo システム構成図（smabo-esp32 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-esp32-sys-1_v3.png)
 
 ## 必要パーツ
 
@@ -267,45 +267,29 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 
 #### smabo-appの起動
 
-最初に、スマホでsmabo-appを起動します。
-
-smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+スマホでsmabo-appを起動します。
 
 #### smabo-webを開く
 
-smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+PCなどのブラウザから、以下のアドレスにアクセスしてください。
 
 ```
 http://smabo-app.local:9090/
 ```
 
-:::note info
-**開けなかった場合**
-
-smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
-:::
-
-#### smabo-app <-> smabo-webの接続
+#### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
 ![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続
+#### smabo-app <-> esp32の接続確認
 
 smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
-smabo-webからも確認できます。smabo-webの「設定（Config）」タブにて、「WS (smabo-app↔ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
+![smabo-appの画面上部の「ESP32 接続中」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_esp32_connected.png)
 
-![smabo-webからESP32へのWebSocket疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_ws_ping_v2.png)
-
-:::note info
-**接続できなかった場合**
-
-上記手順で通信の疎通が失敗した場合は、`config.json`のWiFiの設定を確認してください。もし、間違っている箇所があった場合、修正した後esp32に再書き込みしてください。
-:::
-
-#### smabo-web <-> esp32の接続
+#### smabo-web <-> esp32の接続確認
 
 「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
@@ -340,4 +324,4 @@ smabo-webからも確認できます。smabo-webの「設定（Config）」タ�
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-esp32-rmap-0_v2.png" alt="smabo 製作ガイドのロードマップ図（🔌 smabo-esp32 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-esp32-rmap-0_v3.png" alt="smabo 製作ガイドのロードマップ図（🔌 smabo-esp32 を強調）" width="400">

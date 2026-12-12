@@ -1,5 +1,5 @@
 ---
-title: スマホロボットでロボットアームの動作計画をする（MoveIt2）【smabo 製作ガイド 第16回】
+title: 'スマホロボットでロボットアームの動作計画をする（MoveIt2）【smabo 製作ガイド 第16回】'
 tags:
   - ROS2
   - Moveit2
@@ -74,45 +74,29 @@ agreed_posting_campaign_term: false
 
 #### smabo-appの起動
 
-最初に、スマホでsmabo-appを起動します。
-
-smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+スマホでsmabo-appを起動します。
 
 #### smabo-webを開く
 
-smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+PCなどのブラウザから、以下のアドレスにアクセスしてください。
 
 ```
 http://smabo-app.local:9090/
 ```
 
-:::note info
-**開けなかった場合**
-
-smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
-:::
-
-#### smabo-app <-> smabo-webの接続
+#### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
 ![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続
+#### smabo-app <-> esp32の接続確認
 
 smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
-smabo-webからも確認できます。smabo-webの「設定（Config）」タブにて、「WS (smabo-app↔ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
+![smabo-appの画面上部の「ESP32 接続中」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_esp32_connected.png)
 
-![smabo-webからESP32へのWebSocket疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_ws_ping_v2.png)
-
-:::note info
-**接続できなかった場合**
-
-上記手順で通信の疎通が失敗した場合は、`config.json`のWiFiの設定を確認してください。もし、間違っている箇所があった場合、修正した後esp32に再書き込みしてください。
-:::
-
-#### smabo-web <-> esp32の接続
+#### smabo-web <-> esp32の接続確認
 
 「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
@@ -120,7 +104,7 @@ smabo-webからも確認できます。smabo-webの「設定（Config）」タ�
 
 #### smabo-rosの起動
 
-PCからsmabo-rosを起動します。`hub_url`には、smabo-appのサーバーのアドレスを指定します。
+PCからsmabo-rosを起動します。
 
 ```bash
 cd ~/smabo-ros
@@ -130,19 +114,18 @@ cd ~/smabo-ros
 docker compose run --rm smabo-ros ros2 launch smabo_bringup bringup.launch.py hub_url:=ws://smabo-app.local:9090/
 ```
 
-起動後、smabo-appの画面上部に「外部のプログラム接続中」と表示されればOKです。
+#### 外部端末（smabo-ros）<->smabo-webの接続確認
 
-#### smabo-ros <-> smabo-webの接続
+smabo-webの「接続の確認」を開き、「smabo-web ↔ 外部端末」の「接続」を押します。「外部端末に接続中」と表示されればOKです。
 
-smabo-webの「ナビゲーション（Navigation）」タブ・「動作計画（Motion Plan）」タブは、smabo-rosに直接つなぎます。
-
-1. タブ内の「ROS のホスト」に、smabo-rosを動かしているPCのアドレス（例：`192.168.1.10:9090`）を入力します。
-2. 「ナビゲーション（Navigation）」タブの「SLAM を開始（Start SLAM）」「ナビゲーションを開始（Start Navigation）」や、「動作計画（Motion Plan）」タブの「Motion Plan を開始（Start Motion Plan）」を押すと、smabo-rosへ自動で接続します。
-
-接続後、インジケーターが緑色になればOKです。
-
-![smabo-webのNavigationタブで、smabo-rosに接続した後の緑色のインジケーター](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_ros_connected_v2.png)
+![smabo-webの「接続の確認」の「smabo-web ↔ 外部端末」で、外部端末に接続中と表示された状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_ext_connected.png)
 <br>
+
+Mac（Docker Desktop）では、コンテナから`smabo-ros.local`を出せないため、PCで以下も実行しておきます。
+
+```bash
+~/smabo-ros/tools/announce_mdns.sh
+```
 
 次に、smabo-webの「動作計画（Motion Plan）」タブを開いてください。
 
@@ -215,4 +198,4 @@ arm_joint_1〜3を任意の角度に設定してください。
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - **【第16回】📐 動作計画：スマホロボットでロボットアームの動作計画をする（MoveIt2）（この記事）**
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-rmap-0_v2.png" alt="smabo 製作ガイドのロードマップ図（📐 動作計画 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-rmap-0_v3.png" alt="smabo 製作ガイドのロードマップ図（📐 動作計画 を強調）" width="400">

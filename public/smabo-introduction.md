@@ -1,5 +1,5 @@
 ---
-title: スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット【smabo 製作ガイド 第0回】
+title: 'スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット【smabo 製作ガイド 第0回】'
 tags:
   - ロボット
   - 3Dプリンタ
@@ -28,36 +28,36 @@ smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robo
 
 smaboには、以下の特徴があります。
 
-## 工具不要で組み立て
+## あなたのスマホがロボットに
 
-各パーツをブロックのように組み立て可能
-
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_assemble.gif)
-
-## スマホが顔、センサーに
-
-あなたのスマホがsmaboに早変わり
+スマホをsmaboのパーツとして使用<br>（smaboの顔、スマホセンサの活用、画像処理・音声処理）
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_control_img_proc.gif)
 
-## 機能拡張
+## 工具不要で組み立て
 
-移動ロボットやロボットアーム、様々な機能を追加可能
+各パーツをブロックのように組み立て可能<br>（センサやアクチュエータも工具無しで固定可能）
+
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_assemble.gif)
+
+## 変形
+
+様々な形態に変形可能<br>（移動ロボット、ロボットアームなど）
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/feature_extensions.gif)
 
-## 高度な制御
+## 機能拡張
 
-ナビゲーションやモーションプランなどの高度な制御も（ROS対応）
+外部PC/SBCと連携して、更なる機能の拡張も<br>（ROS連携、ナビゲーション、動作計画など）
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/ros_nav_plan.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/ros_nav_plan_16x9.gif)
 
 ## ロードマップ
 
 この連載は、以下のロードマップの順番に、smabo の作り方を解説します。
 上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/roadmap-all_v2.png" alt="smabo 製作ガイドのロードマップ図" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/roadmap-all_v3.png" alt="smabo 製作ガイドのロードマップ図" width="400">
 
 # 次回
 
