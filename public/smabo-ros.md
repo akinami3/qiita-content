@@ -45,7 +45,7 @@ smabo-rosの中は、下図のようになっています。
 
 ![smabo-ros の内部（smabo-app・smabo-esp32・smabo-web から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-2_v4.png)
 
-![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぎ、smabo-web の Navigation・Motion Plan タブとは直接やり取りする）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-1_v3.png)
+![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぎ、smabo-web の Navigation・Motion Plan タブとは直接やり取りする）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-1_v4.png)
 
 ## 必要パーツ
 
