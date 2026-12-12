@@ -1,5 +1,5 @@
 ---
-title: スマホロボットのセンサ情報を可視化する【smabo 製作ガイド 第4回】
+title: 'スマホロボットのセンサ情報を可視化する【smabo 製作ガイド 第4回】'
 tags:
   - Flutter
   - スマートフォン
@@ -69,25 +69,17 @@ agreed_posting_campaign_term: false
 
 #### smabo-appの起動
 
-最初に、スマホでsmabo-appを起動します。
-
-smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+スマホでsmabo-appを起動します。
 
 #### smabo-webを開く
 
-smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+PCなどのブラウザから、以下のアドレスにアクセスしてください。
 
 ```
 http://smabo-app.local:9090/
 ```
 
-:::note info
-**開けなかった場合**
-
-smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
-:::
-
-#### smabo-app <-> smabo-webの接続
+#### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
@@ -131,4 +123,4 @@ smaboの各種センサのON/OFFは左下のボタンで設定できます。
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_sensors-rmap-0_v2.png" alt="smabo 製作ガイドのロードマップ図（📲 スマホセンサ を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_sensors-rmap-0_v3.png" alt="smabo 製作ガイドのロードマップ図（📲 スマホセンサ を強調）" width="400">
