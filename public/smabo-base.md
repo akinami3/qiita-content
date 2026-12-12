@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットの土台を3Dプリントする【smabo 製作ガイド 第7回】'
+title: スマホロボットの土台を3Dプリントする【smabo 製作ガイド 第7回】
 tags:
   - 3Dプリンタ
   - Fusion360
@@ -7,7 +7,7 @@ tags:
   - ロボット
   - 電子工作
 private: false
-updated_at: '2026-12-02T08:35:19+09:00'
+updated_at: '2026-12-12T16:35:39+09:00'
 id: 04c97d100fc39d940d81
 organization_url_name: null
 slide: false

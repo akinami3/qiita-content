@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットをROS 2と連携する【smabo 製作ガイド 第14回】'
+title: スマホロボットをROS 2と連携する【smabo 製作ガイド 第14回】
 tags:
   - ROS2
   - ROS
@@ -7,7 +7,7 @@ tags:
   - Docker
   - ロボット
 private: false
-updated_at: '2026-12-02T08:35:19+09:00'
+updated_at: '2026-12-12T16:35:39+09:00'
 id: 70f6b75363e15a8701bb
 organization_url_name: null
 slide: false
