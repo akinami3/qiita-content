@@ -1,5 +1,5 @@
 ---
-title: スマホロボットの土台を3Dプリントする【smabo 製作ガイド 第8回】
+title: 'スマホロボットの土台を3Dプリントする【smabo 製作ガイド 第7回】'
 tags:
   - 3Dプリンタ
   - Fusion360
@@ -26,7 +26,7 @@ agreed_posting_campaign_term: false
 ## 概要
 
 :::note info
-本ページは「[smabo-app](https://qiita.com/akinami/items/1854c73e65807b740343)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「ベースパーツの作成」手順について解説します。
@@ -219,8 +219,6 @@ smaboでは、スマートフォンを固定することができますが、ス
 - サポート材は必ずONにした状態で印刷
 :::
 
-### 共通
-
 - smabo-hardware/stl/base/base.stl
     ![3Dプリンタで印刷したsmaboのベースパーツ](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_print_base.jpg)
 
@@ -238,26 +236,11 @@ smaboでは、スマートフォンを固定することができますが、ス
   - 上下で同じパーツを使用するため2つ印刷します
     ![3Dプリントしたsmartphone_short（スマホ固定パーツ・短辺用）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base_print_smartphone_short.jpg)
 
-### smabo-brainをSBCにセットアップした場合
-
-#### SBC=ラズパイ（4 or 5）の場合
-
-- smabo-hardware/stl/raspi/raspi_stand.stl
-    ![3Dプリントしたラズパイ用スタンド（raspi_stand）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/raspi_print_stand.jpg)
-
-- smabo-hardware/stl/raspi/raspi_stopper1.stl
-    ![3Dプリントしたラズパイ固定用パーツ（raspi_stopper1）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/raspi_print_stopper1.jpg)
-
-- smabo-hardware/stl/raspi/raspi_stopper2.stl
-    ![3Dプリントしたラズパイ固定用パーツ（raspi_stopper2）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/raspi_print_stopper2.jpg)
-
 ## 組み立て手順
 
 以下動画のように、必要パーツを組み立てます。
 
 ※ 動画には、前回までに印刷したパーツも含まれます
-
-### 共通
 
 ![ベースパーツ 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_base_v2.gif)
 
@@ -269,19 +252,6 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 ような形にしてもOKです。
 （この場合、もちろん上下逆さまにひっくり返すとスマホが落ちるので注意してください）。
-:::
-
-### smabo-brainをSBCにセットアップした場合
-
-#### SBC=ラズパイ（4 or 5）の場合
-
-![ラズパイ 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_smabo_raspi_v2.gif)
-
-:::note info
-**組み立ての際のポイント**
-
-下図のように、ラズパイを各パーツでraspi_standに固定してください。
-![ラズパイをraspi_standに固定した状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/assemble_raspi_stand.jpg)
 :::
 
 ### スマホの取り付け
@@ -303,29 +273,28 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 # 次回
 
-次回は「【第9回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」について解説します。
+次回は「【第8回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」について解説します。
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_base_bread_board_v2.gif)
 
 # 目次
 
 - 【第0回】smabo とは：[スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット](https://qiita.com/akinami/items/b44221262da27618e3b2)
-- 【第1回】🧠 smabo-brain：[スマホロボットの頭脳を作る](https://qiita.com/akinami/items/db33cf44c8cc83650508)
+- 【第1回】📱 smabo-app：[スマホロボットの顔とセンサーをスマホアプリで作る（Flutter）](https://qiita.com/akinami/items/1854c73e65807b740343)
 - 【第2回】🖥️ smabo-web：[スマホロボットをブラウザから操作・可視化する](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
-- 【第3回】📱 smabo-app：[スマホロボットの顔とセンサーをスマホアプリで作る（Flutter）](https://qiita.com/akinami/items/1854c73e65807b740343)
-- 【第4回】😊 smaboの顔：[スマホロボットの顔を制御する](https://qiita.com/akinami/items/1b7312fa3683c67cc3af)
-- 【第5回】📲 スマホセンサ：[スマホロボットのセンサ情報を可視化する](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
-- 【第6回】🎤 音声処理：[スマホロボットに音声認識と発話をさせる](https://qiita.com/akinami/items/8571bc36d3df62abb17b)
-- 【第7回】👁️ 画像処理：[スマホロボットにスマホのカメラで物体を認識させる](https://qiita.com/akinami/items/e29e584ded120b2b9934)
-- **【第8回】🧩 ベースパーツの作成：スマホロボットの土台を3Dプリントする（この記事）**
-- 【第9回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
-- 【第10回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
-- 【第11回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
-- 【第12回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)
-- 【第13回】🦾 ロボットアーム：[スマホロボットにロボットアームの機能を追加する（SG90）](https://qiita.com/akinami/items/668459691cc4cafd1b10)
-- 【第14回】⚙️ エンコーダ付：[スマホロボットの自己位置をオドメトリで推定する（DG01D-E）](https://qiita.com/akinami/items/47708de06c6ee99c257a)
-- 【第15回】🤖 brain-ros：[スマホロボットをROS 2と連携する](https://qiita.com/akinami/items/70f6b75363e15a8701bb)
-- 【第16回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
-- 【第17回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
+- 【第3回】😊 smaboの顔：[スマホロボットの顔を制御する](https://qiita.com/akinami/items/1b7312fa3683c67cc3af)
+- 【第4回】📲 スマホセンサ：[スマホロボットのセンサ情報を可視化する](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第5回】🎤 音声処理：[スマホロボットに音声認識と発話をさせる](https://qiita.com/akinami/items/8571bc36d3df62abb17b)
+- 【第6回】👁️ 画像処理：[スマホロボットにスマホのカメラで物体を認識させる](https://qiita.com/akinami/items/e29e584ded120b2b9934)
+- **【第7回】🧩 ベースパーツの作成：スマホロボットの土台を3Dプリントする（この記事）**
+- 【第8回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第9回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第10回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第11回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第12回】🦾 ロボットアーム：[スマホロボットにロボットアームの機能を追加する（SG90）](https://qiita.com/akinami/items/668459691cc4cafd1b10)
+- 【第13回】⚙️ エンコーダ付：[スマホロボットの自己位置をオドメトリで推定する（DG01D-E）](https://qiita.com/akinami/items/47708de06c6ee99c257a)
+- 【第14回】🤖 smabo-ros：[スマホロボットをROS 2と連携する](https://qiita.com/akinami/items/70f6b75363e15a8701bb)
+- 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（🧩 ベースパーツの作成 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/base-rmap-0_v2.png" alt="smabo 製作ガイドのロードマップ図（🧩 ベースパーツの作成 を強調）" width="400">

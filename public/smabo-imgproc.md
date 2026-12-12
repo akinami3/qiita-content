@@ -1,8 +1,8 @@
 ---
-title: スマホロボットにスマホのカメラで物体を認識させる【smabo 製作ガイド 第7回】
+title: 'スマホロボットにスマホのカメラで物体を認識させる【smabo 製作ガイド 第6回】'
 tags:
   - 画像認識
-  - Python
+  - Flutter
   - スマートフォン
   - ロボット
   - 個人開発
@@ -26,7 +26,7 @@ agreed_posting_campaign_term: false
 ## 概要
 
 :::note info
-本ページは「[smabo-brain](https://qiita.com/akinami/items/db33cf44c8cc83650508)」と「[smabo-app](https://qiita.com/akinami/items/1854c73e65807b740343)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-web](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「画像処理機能」について解説します。
@@ -63,57 +63,64 @@ agreed_posting_campaign_term: false
 ### 起動手順
 
 :::note info
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brainの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brainを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-python3 -m brain
-```
+:::note info
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
-
-#### smabo-brain <-> smabo-webの接続
-
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
-
-![smabo-web右下の「Brain connected」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_brain_connected.png)
-
-#### smabo-appの接続
-
-smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
-
-![smabo-appの「Brain connected」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_brain_connected.png)
+![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
 <br>
 
-その後、smabo-webの「Vision」タブを開いてください。
+その後、smabo-webの「画像処理（Vision）」タブを開いてください。
+
+### smabo-appの設定
+
+smabo-appの画面下にある「カメラ（Camera）」ボタンをONにしてください。
+
+![smabo-appの画面下の「カメラ」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_camera_button.png)
+<br>
+
+今回はスマホ内部で画像処理した結果を送信するため、smabo-appの「設定（Settings）」画面の「カメラ（Camera）」で
+- 画像処理の結果 (/vision/\*)
+
+をONにしてください。
+
+![smabo-appの設定画面の「カメラ」→「外部に送信するデータ」](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_settings_vision_results.png)
+
+:::note info
+「映像 (WebRTC)」をONにすると、映像を外部（PCなど）に送信して、そちらで画像処理することもできます。
+:::
 
 ### 画像認識
 
-smabo-webの「Vision」タブにて画像認識に関する設定が可能で、「Detection」の「Enabled」を有効化することで、画像認識機能を有効化できます。
+smabo-webの「画像処理（Vision）」タブにて画像認識に関する設定が可能で、「検出（Detection）」の「有効（Enabled）」を有効化することで、画像認識機能を有効化できます。
 
 ![smabo-webのVisionタブで画像認識を有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_vision_detection.png)
 <br>
 
-画像認識はいくつかの種類が用意してあり、「Mode」を変更することで、以下の物体を認識可能です。
+画像認識はいくつかの種類が用意してあり、「モード（Mode）」を変更することで、以下の物体を認識可能です。
 - ARマーカー
 - 指定した色の物体
 - 顔認識
@@ -131,7 +138,7 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
  
 ### 物体認識をもとに制御
 
-「Behaviors」にて、認識結果をもとにした制御も可能です。
+「動作（Behaviors）」にて、認識結果をもとにした制御も可能です。
 
 具体的には、
 - 認識した中で、「一番大きい物体」の座標や画像サイズをもとに制御
@@ -154,9 +161,9 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
   - 詳細は、「[移動ロボット](https://qiita.com/akinami/items/9d3b250e8335293094e1)」にて解説
 
 例えば、「目の制御」の場合、
-- smabo-appの顔のモードを「Follow」に
+- smabo-appの顔のモードを「追従（Follow）」に
 
-![smabo-appの顔のモードを「Follow」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_eye_follow_mode.png)
+![smabo-appの顔のモードを「追従（Follow）」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_eye_follow_mode.png)
 <br>
 
 設定します。
@@ -167,29 +174,28 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 
 # 次回
 
-次回は「【第8回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)」について解説します。
+次回は「【第7回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)」について解説します。
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_base_v2.gif)
 
 # 目次
 
 - 【第0回】smabo とは：[スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット](https://qiita.com/akinami/items/b44221262da27618e3b2)
-- 【第1回】🧠 smabo-brain：[スマホロボットの頭脳を作る](https://qiita.com/akinami/items/db33cf44c8cc83650508)
+- 【第1回】📱 smabo-app：[スマホロボットの顔とセンサーをスマホアプリで作る（Flutter）](https://qiita.com/akinami/items/1854c73e65807b740343)
 - 【第2回】🖥️ smabo-web：[スマホロボットをブラウザから操作・可視化する](https://qiita.com/akinami/items/a3b9c826f9ed6b93a205)
-- 【第3回】📱 smabo-app：[スマホロボットの顔とセンサーをスマホアプリで作る（Flutter）](https://qiita.com/akinami/items/1854c73e65807b740343)
-- 【第4回】😊 smaboの顔：[スマホロボットの顔を制御する](https://qiita.com/akinami/items/1b7312fa3683c67cc3af)
-- 【第5回】📲 スマホセンサ：[スマホロボットのセンサ情報を可視化する](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
-- 【第6回】🎤 音声処理：[スマホロボットに音声認識と発話をさせる](https://qiita.com/akinami/items/8571bc36d3df62abb17b)
-- **【第7回】👁️ 画像処理：スマホロボットにスマホのカメラで物体を認識させる（この記事）**
-- 【第8回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)
-- 【第9回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
-- 【第10回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
-- 【第11回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
-- 【第12回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)
-- 【第13回】🦾 ロボットアーム：[スマホロボットにロボットアームの機能を追加する（SG90）](https://qiita.com/akinami/items/668459691cc4cafd1b10)
-- 【第14回】⚙️ エンコーダ付：[スマホロボットの自己位置をオドメトリで推定する（DG01D-E）](https://qiita.com/akinami/items/47708de06c6ee99c257a)
-- 【第15回】🤖 brain-ros：[スマホロボットをROS 2と連携する](https://qiita.com/akinami/items/70f6b75363e15a8701bb)
-- 【第16回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
-- 【第17回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
+- 【第3回】😊 smaboの顔：[スマホロボットの顔を制御する](https://qiita.com/akinami/items/1b7312fa3683c67cc3af)
+- 【第4回】📲 スマホセンサ：[スマホロボットのセンサ情報を可視化する](https://qiita.com/akinami/items/3333dd5b62a94e1ae08f)
+- 【第5回】🎤 音声処理：[スマホロボットに音声認識と発話をさせる](https://qiita.com/akinami/items/8571bc36d3df62abb17b)
+- **【第6回】👁️ 画像処理：スマホロボットにスマホのカメラで物体を認識させる（この記事）**
+- 【第7回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)
+- 【第8回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第9回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
+- 【第10回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
+- 【第11回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)
+- 【第12回】🦾 ロボットアーム：[スマホロボットにロボットアームの機能を追加する（SG90）](https://qiita.com/akinami/items/668459691cc4cafd1b10)
+- 【第13回】⚙️ エンコーダ付：[スマホロボットの自己位置をオドメトリで推定する（DG01D-E）](https://qiita.com/akinami/items/47708de06c6ee99c257a)
+- 【第14回】🤖 smabo-ros：[スマホロボットをROS 2と連携する](https://qiita.com/akinami/items/70f6b75363e15a8701bb)
+- 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
+- 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-rmap-0.png" alt="smabo 製作ガイドのロードマップ図（👁️ 画像処理 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-rmap-0_v2.png" alt="smabo 製作ガイドのロードマップ図（👁️ 画像処理 を強調）" width="400">
