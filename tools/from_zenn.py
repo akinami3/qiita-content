@@ -33,8 +33,6 @@ SERIES = "smabo 製作ガイド"
 ARTICLES = {
     "introduction": ("スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット",
                      ["ロボット", "3Dプリンタ", "電子工作", "ESP32", "個人開発"]),
-    "smabo-brain": ("スマホロボットの頭脳を作る",
-                    ["Python", "RaspberryPi", "ロボット", "websocket", "個人開発"]),
     "smabo-web": ("スマホロボットをブラウザから操作・可視化する",
                   ["ロボット", "websocket", "IoT", "電子工作", "個人開発"]),
     "smabo-app": ("スマホロボットの顔とセンサーをスマホアプリで作る（Flutter）",
@@ -46,7 +44,7 @@ ARTICLES = {
     "audioproc": ("スマホロボットに音声認識と発話をさせる",
                   ["音声認識", "Flutter", "スマートフォン", "ロボット", "個人開発"]),
     "imgproc": ("スマホロボットにスマホのカメラで物体を認識させる",
-                ["画像認識", "Python", "スマートフォン", "ロボット", "個人開発"]),
+                ["画像認識", "Flutter", "スマートフォン", "ロボット", "個人開発"]),
     "base": ("スマホロボットの土台を3Dプリントする",
              ["3Dプリンタ", "Fusion360", "3DCAD", "ロボット", "電子工作"]),
     "smabo-esp32": ("スマホロボットをESP32で制御する",
@@ -61,7 +59,7 @@ ARTICLES = {
             ["ロボットアーム", "ESP32", "micropython", "サーボモータ", "電子工作"]),
     "encmobile": ("スマホロボットの自己位置をオドメトリで推定する（DG01D-E）",
                   ["ESP32", "micropython", "モーター", "ロボット", "電子工作"]),
-    "brainros": ("スマホロボットをROS 2と連携する",
+    "smabo-ros": ("スマホロボットをROS 2と連携する",
                  ["ROS2", "ROS", "Python", "Docker", "ロボット"]),
     "nav": ("スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）",
             ["ROS2", "navigation2", "SLAM", "Lidar", "ロボット"]),
@@ -119,11 +117,11 @@ def url(ch):
 # The table of contents and 次回 show it before the article title, so readers can find the article on the figure.
 ROADMAP = {
     "introduction": "smabo とは",
-    "smabo-brain": "🧠 smabo-brain", "smabo-web": "🖥️ smabo-web", "smabo-app": "📱 smabo-app",
+    "smabo-app": "📱 smabo-app", "smabo-web": "🖥️ smabo-web",
     "smabo-face": "😊 smaboの顔", "smabo-sensors": "📲 スマホセンサ", "audioproc": "🎤 音声処理",
     "imgproc": "👁️ 画像処理", "base": "🧩 ベースパーツの作成", "smabo-esp32": "🔌 smabo-esp32",
     "hand": "🤏 ハンド", "neck": "🔄 首振り", "mobile": "🚗 移動ロボット", "arm": "🦾 ロボットアーム",
-    "encmobile": "⚙️ エンコーダ付", "brainros": "🤖 brain-ros", "nav": "🗺️ ナビゲーション", "plan": "📐 動作計画",
+    "encmobile": "⚙️ エンコーダ付", "smabo-ros": "🤖 smabo-ros", "nav": "🗺️ ナビゲーション", "plan": "📐 動作計画",
 }
 
 
@@ -210,7 +208,9 @@ def convert(i, ch):
     foot += "# 目次\n\n" + toc(i)
     if ch != "introduction":   # 第0回 already shows the whole roadmap in its body
         # the roadmap with this article highlighted: the site's page-top roadmap (<site page>-rmap-0.png)
-        rmap = next((f for f in (f"{ch}-rmap-0.png", f"{ch.replace('smabo-', 'smabo_', 1)}-rmap-0.png")
+        # the book's diagrams carry a revision suffix (zenn-content tools/convert.py DIAGRAM_REV)
+        rmap = next((f for p in (ch, ch.replace('smabo-', 'smabo_', 1)) for r in ("_v2", "")
+                     for f in (f"{p}-rmap-0{r}.png",)
                      if os.path.exists(os.path.join(a.zenn, "images", "smabo", f))), None)
         if not rmap:
             raise SystemExit(f"{ch}: no roadmap image <page>-rmap-0.png")

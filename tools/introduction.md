@@ -39,4 +39,4 @@ smaboには、以下の特徴があります。
 この連載は、以下のロードマップの順番に、smabo の作り方を解説します。
 上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。
 
-![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)
+![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all_v2.png =400x)
