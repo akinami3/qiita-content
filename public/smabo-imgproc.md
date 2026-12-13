@@ -1,5 +1,5 @@
 ---
-title: スマホロボットにスマホのカメラで物体を認識させる【smabo 製作ガイド 第6回】
+title: 'スマホロボットにスマホのカメラで物体を認識させる【smabo 製作ガイド 第6回】'
 tags:
   - 画像認識
   - Flutter
@@ -78,6 +78,16 @@ PCなどのブラウザから、以下のアドレスにアクセスしてくだ
 http://smabo-app.local:9090/
 ```
 
+### smabo-appから直接開く
+
+smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
+
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+
+:::note info
+smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
+:::
+
 #### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
@@ -94,12 +104,12 @@ smabo-appの画面下にある「カメラ（Camera）」ボタンをONにして
 ![smabo-appの画面下の「カメラ」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_camera_button.png)
 <br>
 
-今回はスマホ内部で画像処理した結果を送信するため、smabo-appの「設定（Settings）」画面の「カメラ（Camera）」で
+今回はスマホ内部で画像処理した結果を送信するため、smabo-webの「設定（Config）」タブの「スマホ (smabo-app)」→「カメラ」で
 - 画像処理の結果 (/vision/\*)
 
-をONにしてください。
+をONにしてください（初期設定ではONになっています）。
 
-![smabo-appの設定画面の「カメラ」→「外部に送信するデータ」](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_settings_vision_results.png)
+![smabo-webの設定タブの「スマホ (smabo-app)」→「カメラ」→「送信するデータ」](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_settings_vision_results_v2.png)
 
 :::note info
 「映像 (WebRTC)」をONにすると、映像を外部（PCなど）に送信して、そちらで画像処理することもできます。
@@ -190,4 +200,4 @@ smabo-webの「画像処理（Vision）」タブにて画像認識に関する�
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-rmap-0_v3.png" alt="smabo 製作ガイドのロードマップ図（👁️ 画像処理 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-rmap-0_v4.png" alt="smabo 製作ガイドのロードマップ図（👁️ 画像処理 を強調）" width="400">
