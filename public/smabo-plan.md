@@ -124,20 +124,24 @@ cd ~/smabo-ros
 docker compose run --rm smabo-ros ros2 launch smabo_bringup bringup.launch.py hub_url:=ws://smabo-app.local:9090/
 ```
 
-#### 外部端末（smabo-ros）<->smabo-webの接続確認
+#### smabo-rosの操作画面を開く
 
-smabo-webの「接続の確認」を開き、「smabo-web ↔ 外部端末」の「接続」を押します。「外部端末に接続中」と表示されればOKです。
+smabo-rosを起動したPCのブラウザで、以下のURLにアクセスしてください。
 
-![smabo-webの「接続の確認」の「smabo-web ↔ 外部端末」で、外部端末に接続中と表示された状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_ext_connected.png)
-<br>
-
-Mac（Docker Desktop）では、コンテナから`smabo-ros.local`を出せないため、PCで以下も実行しておきます。
-
-```bash
-~/smabo-ros/tools/announce_mdns.sh
+```
+http://localhost:9091/
 ```
 
-次に、smabo-webの「動作計画（Motion Plan）」タブを開いてください。
+※他の端末からは `http://<PCのアドレス>:9091/` にアクセスしてください
+
+#### smabo-app <-> 外部端末（smabo-ros）の接続確認
+
+smabo-webの「接続の確認」を開き、「外部端末」に`smabo-ros-bridge`が表示されればOKです。
+
+![smabo-webの「接続の確認」の「外部端末」に、smabo-ros-bridgeが表示された状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_ext_connected_v2.png)
+<br>
+
+次に、smabo-rosの操作画面（PCのブラウザで`http://localhost:9091/`を開きます）の「動作計画（Motion Plan）」タブを開いてください。
 
 ### サーボ設定
 
@@ -148,13 +152,13 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 
 に設定してください。
 
-![smabo-webのConfigタブ。「arm_joint_1」〜「arm_joint_4」の有効化と「mode」の「manual」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_servo_settings.png)
+![smabo-webのConfigタブ。「arm_joint_1」〜「arm_joint_4」の有効化と「mode」の「manual」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_servo_settings_v2.png)
 
 ### 動作計画モードの起動
 
 最初に「Motion Plan を開始（Start Motion Plan）」をクリックして、動作計画モードを開始します。
 
-![smabo-webのMotion Planタブ。「Start Motion Plan」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_start.png)
+![smabo-rosの操作画面のMotion Planタブ。「Start Motion Plan」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_start_v2.png)
 
 ### 目標姿勢の指定
 
@@ -164,14 +168,14 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 
 ここでは、「arm」を選択してください。
 
-![smabo-webのMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_group_arm.png)
+![smabo-rosの操作画面のMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_group_arm_v2.png)
 <br>
 
 次に、ロボットアームの姿勢を設定します。
 
 arm_joint_1〜3を任意の角度に設定してください。
 
-![smabo-webのMotion Planタブ。arm_joint_1〜3の目標角度のスライダーを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_goal_joints.png)
+![smabo-rosの操作画面のMotion Planタブ。arm_joint_1〜3の目標角度のスライダーを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_goal_joints_v2.png)
 
 ### 計画と実行
 
