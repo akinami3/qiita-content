@@ -39,7 +39,7 @@ agreed_posting_campaign_term: false
 - smabo-webで指定した文字列を発話
 ![smabo-webで指定した文字列をsmaboが発話する画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_speech_say.jpg)
 
-![smabo システム構成図（音声処理 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/audioproc-sys-1_v4.png)
+![smabo システム構成図（音声処理 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/audioproc-sys-1_v5.png)
 
 ## 必要パーツ
 

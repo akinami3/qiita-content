@@ -37,7 +37,7 @@ smabo-webはsmaboの中で
 
 の役割を担います。
 
-![smabo システム構成図（smabo-web をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-web-sys-1_v4.png)
+![smabo システム構成図（smabo-web をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-web-sys-1_v5.png)
 
 ## 必要パーツ
 
