@@ -1,5 +1,5 @@
 ---
-title: スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット【smabo 製作ガイド 第0回】
+title: 'スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット【smabo 製作ガイド 第0回】'
 tags:
   - ロボット
   - 3Dプリンタ
@@ -57,7 +57,7 @@ smaboには、以下の特徴があります。
 この連載は、以下のロードマップの順番に、smabo の作り方を解説します。
 上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/roadmap-all_v3.png" alt="smabo 製作ガイドのロードマップ図" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/roadmap-all_v4.png" alt="smabo 製作ガイドのロードマップ図" width="400">
 
 # 次回
 

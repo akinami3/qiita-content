@@ -1,5 +1,5 @@
 ---
-title: スマホロボットをブラウザから操作・可視化する【smabo 製作ガイド 第2回】
+title: 'スマホロボットをブラウザから操作・可視化する【smabo 製作ガイド 第2回】'
 tags:
   - ロボット
   - websocket
@@ -83,6 +83,16 @@ PCなどのブラウザから、以下のアドレスにアクセスしてくだ
 http://smabo-app.local:9090/
 ```
 
+### smabo-appから直接開く
+
+smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
+
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+
+:::note info
+smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
+:::
+
 #### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
@@ -118,4 +128,4 @@ smabo-webアクセス時に、右下に「smabo-app に接続中」と表示さ�
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-web-rmap-0_v3.png" alt="smabo 製作ガイドのロードマップ図（🖥️ smabo-web を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-web-rmap-0_v4.png" alt="smabo 製作ガイドのロードマップ図（🖥️ smabo-web を強調）" width="400">

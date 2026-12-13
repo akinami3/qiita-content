@@ -208,8 +208,8 @@ def convert(i, ch):
     foot += "# 目次\n\n" + toc(i)
     if ch != "introduction":   # 第0回 already shows the whole roadmap in its body
         # the roadmap with this article highlighted: the site's page-top roadmap (<site page>-rmap-0.png)
-        # the book's diagrams carry a revision suffix (zenn-content tools/convert.py DIAGRAM_REV)
-        rmap = next((f for p in (ch, ch.replace('smabo-', 'smabo_', 1)) for r in ("_v3", "_v2", "")
+        # the book's diagrams carry a revision suffix (zenn-content tools/convert.py RMAP_REV for the roadmaps)
+        rmap = next((f for p in (ch, ch.replace('smabo-', 'smabo_', 1)) for r in ("_v4", "_v3", "_v2", "")
                      for f in (f"{p}-rmap-0{r}.png",)
                      if os.path.exists(os.path.join(a.zenn, "images", "smabo", f))), None)
         if not rmap:

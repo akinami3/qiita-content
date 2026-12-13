@@ -1,5 +1,5 @@
 ---
-title: スマホロボットに音声認識と発話をさせる【smabo 製作ガイド 第5回】
+title: 'スマホロボットに音声認識と発話をさせる【smabo 製作ガイド 第5回】'
 tags:
   - 音声認識
   - Flutter
@@ -85,6 +85,16 @@ PCなどのブラウザから、以下のアドレスにアクセスしてくだ
 http://smabo-app.local:9090/
 ```
 
+### smabo-appから直接開く
+
+smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
+
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+
+:::note info
+smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
+:::
+
 #### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
@@ -101,22 +111,22 @@ smabo-appの画面下にある「音声（Voice）」ボタンをONにしてく�
 ![smabo-appの画面下の「音声」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_voice_button.png)
 <br>
 
-また、今回はスマホ内部で音声認識した結果を送信するため、smabo-appの「設定（Settings）」画面の「音声（Voice）」で
-- このスマホで認識した文字
+また、今回はスマホ内部で音声認識した結果を送信するため、smabo-webの「設定（Config）」タブの「スマホ (smabo-app)」→「音声」で
+- smabo-appで認識した文字 (/speech/recognized)
 
-を選んでください。
+をONにしてください（初期設定ではONになっています）。
 
-![smabo-appの設定画面の「音声」→「外部に送信するデータ」](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_settings_speech_text.png)
+![smabo-webの設定タブの「スマホ (smabo-app)」→「音声」→「送信するデータ」](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_settings_speech_text_v2.png)
 
 :::note info
-「音声データ」を選ぶと、音声だけを外部（PCなど）に渡して、そちらで音声処理することもできます。
+「音声データ (/speech/audio)」をONにすると、音声を外部（PCなど）に渡して、そちらで音声処理することもできます。
 :::
 
 ### 音声認識
 
-smaboに対して「smabo」と話しかけると、smaboの目が虹色に光ります（wake upワードはsmabo-appの設定画面から変更できます）。
+smaboに対して「smabo」と話しかけると、smaboの目が虹色に光ります（wake upワードはsmabo-webの「設定（Config）」タブの「スマホ (smabo-app)」から変更できます）。
 
-目が虹色の状態で何か言葉を話すと、音声認識が開始されます（認識する言語は、smabo-appの設定画面から変更できます）。
+目が虹色の状態で何か言葉を話すと、音声認識が開始されます（認識する言語は、smabo-webの「設定（Config）」タブの「スマホ (smabo-app)」から変更できます）。
 
 ![smabo-appが音声を聞き取っている画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_voice_listening.png)
 <br>
@@ -127,7 +137,7 @@ smaboに対して「smabo」と話しかけると、smaboの目が虹色に光�
 
 ### 音声発話
 
-smabo-webの「顔（Face）」タブの「発話 / Say」で、任意の文章を入力し、「話す（Say）」ボタンをクリックすると入力された音声がスマホから発話されます（発話する言語は、smabo-appの設定画面から変更できます）。
+smabo-webの「顔（Face）」タブの「発話 / Say」で、任意の文章を入力し、「話す（Say）」ボタンをクリックすると入力された音声がスマホから発話されます（発話する言語は、smabo-webの「設定（Config）」タブの「スマホ (smabo-app)」から変更できます）。
 
 ![smabo-webで指定した文字列をsmaboが発話する画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_speech_say.jpg)
 <br>
@@ -162,4 +172,4 @@ smabo-webの「顔（Face）」タブの「発話 / Say」で、任意の文章�
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/audioproc-rmap-0_v3.png" alt="smabo 製作ガイドのロードマップ図（🎤 音声処理 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/audioproc-rmap-0_v4.png" alt="smabo 製作ガイドのロードマップ図（🎤 音声処理 を強調）" width="400">
