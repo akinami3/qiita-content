@@ -217,7 +217,7 @@ cd ~/smabo-ros
 ```
 
 ```bash
-docker compose run --rm smabo-ros ros2 launch smabo_bringup bringup.launch.py hub_url:=ws://smabo-app.local:9090/
+SMABO_HUB_URL=ws://smabo-app.local:9090/ docker compose up
 ```
 
 #### smabo-rosの操作画面を開く
@@ -248,20 +248,22 @@ smabo-webの「接続の確認」を開き、「外部端末」に`smabo-ros-bri
 
 SLAMの手順を説明します。
 
-smabo-rosの操作画面（PCのブラウザで`http://localhost:9091/`を開きます）の「ナビゲーション（Navigation）」タブの「SLAM」にて、「SLAM を開始（Start SLAM）」をクリックします。
+smabo-rosの操作画面の「ナビゲーション（Navigation）」タブで、「Nav2 を開始（Start Nav2）」をクリックし、「Nav2 実行中、地図なし（Nav2 running, no map）」と表示されるまで待ちます。
 
-![smabo-rosの操作画面のNavigation/SLAMタブ。「Start SLAM」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_start_v2.png)
+smabo-rosの操作画面の「ナビゲーション（Navigation）」タブの「SLAM」にて、「SLAM を開始（Start SLAM）」をクリックします。
+
+![smabo-rosの操作画面のNavigation/SLAMタブ。「Start SLAM」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_start_v3.png)
 <br>
 
 smabo-webの「走行（Drive）」タブにて、コントローラーでsmaboを操作して、地図を作成します。
   - smabo-web（「走行（Drive）」タブ）とsmabo-rosの操作画面（「ナビゲーション（Navigation）」タブ）をブラウザで左右に並べると、smaboを操作しながら、地図の作成状況を確認できます。
 
-![左側にsmabo-webの「Drive」タブ、右側にsmabo-rosの操作画面の「Navigation」タブを並べ、Viewに作成途中の地図が表示されている画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_drive_split_v2.png)
+![左側にsmabo-webの「Drive」タブ、右側にsmabo-rosの操作画面の「Navigation」タブを並べ、Viewに作成途中の地図が表示されている画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_drive_split_v3.png)
 <br>
 
 地図が完成したら、任意の地図名を入力して「保存（Save）」をクリックします。
 
-![smabo-rosの操作画面のNavigation/SLAMタブ。地図名の入力欄と「Save」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_save_v2.png)
+![smabo-rosの操作画面のNavigation/SLAMタブ。地図名の入力欄と「Save」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_save_v3.png)
 
 ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_slam_real.gif)
 
@@ -269,12 +271,12 @@ smabo-webの「走行（Drive）」タブにて、コントローラーでsmabo�
 
 smabo-rosの操作画面の「ナビゲーション（Navigation）」タブの「ナビゲーション（Navigation）」にて、先ほど作成したマップを選択し、「ナビゲーションを開始（Start Navigation）」をクリックします。
 
-![smabo-rosの操作画面のNavigation/Navigationタブ。マップ名の選択欄と「Start Navigation」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_nav_start_v2.png)
+![smabo-rosの操作画面のNavigation/Navigationタブ。マップ名の選択欄と「Start Navigation」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_nav_start_v3.png)
 <br>
 
 「表示（View）」の「Nav2 のゴール（Nav2 Goal）」ボタンをクリックします。
 
-![smabo-rosの操作画面のNavigationタブ。Viewの「Nav2 Goal」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_goal_button_v2.png)
+![smabo-rosの操作画面のNavigationタブ。Viewの「Nav2 Goal」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/nav_goal_button_v3.png)
 <br>
 
 地図上の任意の位置を指定すると、そこに向かってsmaboが走行を開始します。

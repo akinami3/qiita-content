@@ -121,7 +121,7 @@ cd ~/smabo-ros
 ```
 
 ```bash
-docker compose run --rm smabo-ros ros2 launch smabo_bringup bringup.launch.py hub_url:=ws://smabo-app.local:9090/
+SMABO_HUB_URL=ws://smabo-app.local:9090/ docker compose up
 ```
 
 #### smabo-rosの操作画面を開く
@@ -141,7 +141,7 @@ smabo-webの「接続の確認」を開き、「外部端末」に`smabo-ros-bri
 ![smabo-webの「接続の確認」の「外部端末」に、smabo-ros-bridgeが表示された状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_ext_connected_v2.png)
 <br>
 
-次に、smabo-rosの操作画面（PCのブラウザで`http://localhost:9091/`を開きます）の「動作計画（Motion Plan）」タブを開いてください。
+次に、smabo-rosの操作画面の「動作計画（Motion Plan）」タブを開いてください。
 
 ### サーボ設定
 
@@ -154,11 +154,11 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 
 ![smabo-webのConfigタブ。「arm_joint_1」〜「arm_joint_4」の有効化と「mode」の「manual」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_servo_settings_v2.png)
 
-### 動作計画モードの起動
+### 動作計画の起動
 
-最初に「Motion Plan を開始（Start Motion Plan）」をクリックして、動作計画モードを開始します。
+smabo-rosの操作画面の「動作計画（Motion Plan）」タブで、「MoveIt を開始（Start MoveIt）」をクリックし、「動作計画: 実行中（Motion Plan: running）」と表示されるまで待ちます。
 
-![smabo-rosの操作画面のMotion Planタブ。「Start Motion Plan」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_start_v2.png)
+![smabo-rosの操作画面のMotion Planタブ。「Start MoveIt」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_start_v3.png)
 
 ### 目標姿勢の指定
 
@@ -168,14 +168,14 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 
 ここでは、「arm」を選択してください。
 
-![smabo-rosの操作画面のMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_group_arm_v2.png)
+![smabo-rosの操作画面のMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_group_arm_v3.png)
 <br>
 
 次に、ロボットアームの姿勢を設定します。
 
 arm_joint_1〜3を任意の角度に設定してください。
 
-![smabo-rosの操作画面のMotion Planタブ。arm_joint_1〜3の目標角度のスライダーを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_goal_joints_v2.png)
+![smabo-rosの操作画面のMotion Planタブ。arm_joint_1〜3の目標角度のスライダーを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_goal_joints_v3.png)
 
 ### 計画と実行
 
