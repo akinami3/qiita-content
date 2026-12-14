@@ -43,7 +43,7 @@ ROS 2通信を使うことで、以降のガイドで登場する「ナビゲー
 
 smabo-rosの中は、下図のようになっています。
 
-![smabo-ros の内部（smabo-app・smabo-esp32 から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-2_v5.png)
+![smabo-ros の内部（smabo-app・smabo-esp32 から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-2_v6.png)
 
 ![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぐ外部端末の 1 つ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-1_v5.png)
 
