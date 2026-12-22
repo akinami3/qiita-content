@@ -47,7 +47,7 @@ ARTICLES = {
                 ["画像認識", "Flutter", "スマートフォン", "ロボット", "個人開発"]),
     "base": ("スマホロボットの土台を3Dプリントする",
              ["3Dプリンタ", "Fusion360", "3DCAD", "ロボット", "電子工作"]),
-    "smabo-esp32": ("スマホロボットをESP32で制御する",
+    "smabo-mcu": ("スマホロボットをESP32で制御する",
                     ["ESP32", "micropython", "電子工作", "IoT", "ロボット"]),
     "hand": ("スマホロボットのハンドをサーボモータで動かす（SG90）",
              ["ESP32", "micropython", "サーボモータ", "PCA9685", "電子工作"]),
@@ -119,7 +119,7 @@ ROADMAP = {
     "introduction": "smabo とは",
     "smabo-app": "📱 smabo-app", "smabo-web": "🖥️ smabo-web",
     "smabo-face": "😊 smaboの顔", "smabo-sensors": "📲 スマホセンサ", "audioproc": "🎤 音声処理",
-    "imgproc": "👁️ 画像処理", "base": "🧩 ベースパーツの作成", "smabo-esp32": "🔌 smabo-esp32",
+    "imgproc": "👁️ 画像処理", "base": "🧩 ベースパーツの作成", "smabo-mcu": "🔌 smabo-mcu",
     "hand": "🤏 ハンド", "neck": "🔄 首振り", "mobile": "🚗 移動ロボット", "arm": "🦾 ロボットアーム",
     "encmobile": "⚙️ エンコーダ付", "smabo-ros": "🤖 smabo-ros", "nav": "🗺️ ナビゲーション", "plan": "📐 動作計画",
 }
@@ -209,7 +209,7 @@ def convert(i, ch):
     if ch != "introduction":   # 第0回 already shows the whole roadmap in its body
         # the roadmap with this article highlighted: the site's page-top roadmap (<site page>-rmap-0.png)
         # the book's diagrams carry a revision suffix (zenn-content tools/convert.py RMAP_REV for the roadmaps)
-        rmap = next((f for p in (ch, ch.replace('smabo-', 'smabo_', 1)) for r in ("_v4", "_v3", "_v2", "")
+        rmap = next((f for p in (ch, ch.replace('smabo-', 'smabo_', 1)) for r in ("_v5", "_v4", "_v3", "_v2", "")
                      for f in (f"{p}-rmap-0{r}.png",)
                      if os.path.exists(os.path.join(a.zenn, "images", "smabo", f))), None)
         if not rmap:

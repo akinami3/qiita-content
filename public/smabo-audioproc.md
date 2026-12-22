@@ -1,5 +1,5 @@
 ---
-title: スマホロボットに音声認識と発話をさせる【smabo 製作ガイド 第5回】
+title: 'スマホロボットに音声認識と発話をさせる【smabo 製作ガイド 第5回】'
 tags:
   - 音声認識
   - Flutter
@@ -39,7 +39,7 @@ agreed_posting_campaign_term: false
 - smabo-webで指定した文字列を発話
 ![smabo-webで指定した文字列をsmaboが発話する画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_speech_say.jpg)
 
-![smabo システム構成図（音声処理 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/audioproc-sys-1_v5.png)
+![smabo システム構成図（音声処理 をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/audioproc-sys-1_v6.png)
 
 ## 必要パーツ
 
@@ -112,7 +112,7 @@ smabo-appの画面下にある「音声（Voice）」ボタンをONにしてく�
 <br>
 
 また、今回はスマホ内部で音声認識した結果を送信するため、smabo-webの「設定（Config）」タブの「スマホ (smabo-app)」→「音声」で
-- smabo-appで認識した文字 (/speech/recognized)
+- smabo-appで認識した文字 (/speech_to_text)
 
 をONにしてください（初期設定ではONになっています）。
 
@@ -162,7 +162,7 @@ smabo-webの「顔（Face）」タブの「発話 / Say」で、任意の文章�
 - **【第5回】🎤 音声処理：スマホロボットに音声認識と発話をさせる（この記事）**
 - 【第6回】👁️ 画像処理：[スマホロボットにスマホのカメラで物体を認識させる](https://qiita.com/akinami/items/e29e584ded120b2b9934)
 - 【第7回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)
-- 【第8回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第8回】🔌 smabo-mcu：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
 - 【第9回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
 - 【第10回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
 - 【第11回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)
@@ -172,4 +172,4 @@ smabo-webの「顔（Face）」タブの「発話 / Say」で、任意の文章�
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/audioproc-rmap-0_v4.png" alt="smabo 製作ガイドのロードマップ図（🎤 音声処理 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/audioproc-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（🎤 音声処理 を強調）" width="400">
