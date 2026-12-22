@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットのハンドをサーボモータで動かす（SG90）【smabo 製作ガイド 第9回】'
+title: スマホロボットのハンドをサーボモータで動かす（SG90）【smabo 製作ガイド 第9回】
 tags:
   - ESP32
   - micropython
@@ -7,7 +7,7 @@ tags:
   - PCA9685
   - 電子工作
 private: false
-updated_at: '2026-12-13T19:23:11+09:00'
+updated_at: '2026-12-23T07:29:04+09:00'
 id: 3b30f1a2910a72b1841e
 organization_url_name: null
 slide: false

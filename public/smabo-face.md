@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットの顔を制御する【smabo 製作ガイド 第3回】'
+title: スマホロボットの顔を制御する【smabo 製作ガイド 第3回】
 tags:
   - Flutter
   - スマートフォン
@@ -7,7 +7,7 @@ tags:
   - 電子工作
   - 個人開発
 private: false
-updated_at: '2026-12-13T19:23:11+09:00'
+updated_at: '2026-12-23T07:29:04+09:00'
 id: 1b7312fa3683c67cc3af
 organization_url_name: null
 slide: false

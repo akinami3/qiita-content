@@ -1,5 +1,5 @@
 ---
-title: 'スマホロボットでロボットアームの動作計画をする（MoveIt2）【smabo 製作ガイド 第16回】'
+title: スマホロボットでロボットアームの動作計画をする（MoveIt2）【smabo 製作ガイド 第16回】
 tags:
   - ROS2
   - Moveit2
@@ -7,7 +7,7 @@ tags:
   - ROS
   - ロボット
 private: false
-updated_at: '2026-12-14T11:14:46+09:00'
+updated_at: '2026-12-23T07:29:04+09:00'
 id: 39ab27aa6cb5ad450dc8
 organization_url_name: null
 slide: false
