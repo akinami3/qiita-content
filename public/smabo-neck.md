@@ -1,5 +1,5 @@
 ---
-title: スマホロボットにサーボモータで首振りさせる（MG996R）【smabo 製作ガイド 第10回】
+title: 'スマホロボットにサーボモータで首振りさせる（MG996R）【smabo 製作ガイド 第10回】'
 tags:
   - ESP32
   - micropython
@@ -26,7 +26,7 @@ agreed_posting_campaign_term: false
 ## 概要
 
 :::note info
-本ページは「[smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-mcu](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「首振り機能」について解説します。
@@ -44,7 +44,7 @@ agreed_posting_campaign_term: false
 
 ## 必要パーツ
 
-「[smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のパーツに加えて、以下のパーツが必要です。
+「[smabo-mcu](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のパーツに加えて、以下のパーツが必要です。
 
 | 部品名 | 商品URL | 備考 |
 | --- | --- | --- |
@@ -186,17 +186,17 @@ smabo-webアクセス時に、右下に「smabo-app に接続中」と表示さ�
 
 ![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続確認
+#### smabo-app <-> smabo-mcuの接続確認
 
-smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
+smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「ESP32 接続中」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_esp32_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_mcu_connected.png)
 
-#### smabo-web <-> esp32の接続確認
+#### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「ESP32 (smabo-esp32)」→「ESP32 の接続確認」で、「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/esp32_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_web_rest_ping_v2.png)
 <br>
 
 その後、smabo-webの「設定（Config）」タブを開いてください。
@@ -219,7 +219,7 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、head_panの
 - 「mode」を「manual」
 
-に設定してください。
+に設定し、「保存（Save）」をクリックしてください。
 
 ![head_panのmodeをmanualに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_config_mode_manual.jpg)
 <br>
@@ -236,7 +236,7 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 - 「mode」を「random」
 - 「group」を「neck」
 
-に設定してください。
+に設定し、「保存（Save）」をクリックしてください。
 
 ![head_panのmodeをrandom、groupをneckに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_config_mode_random.jpg)
 
@@ -281,7 +281,7 @@ smabo-appの画面下にある「カメラ（Camera）」ボタンをONにして
 「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、head_panの
 - 「mode」を「manual」
 
-に設定してください。
+に設定し、「保存（Save）」をクリックしてください。
 
 ![head_panのmodeをmanualに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck_config_mode_manual.jpg)
 <br>
@@ -325,7 +325,7 @@ smabo-appの画面下にある「カメラ（Camera）」ボタンをONにして
 - 【第5回】🎤 音声処理：[スマホロボットに音声認識と発話をさせる](https://qiita.com/akinami/items/8571bc36d3df62abb17b)
 - 【第6回】👁️ 画像処理：[スマホロボットにスマホのカメラで物体を認識させる](https://qiita.com/akinami/items/e29e584ded120b2b9934)
 - 【第7回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)
-- 【第8回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第8回】🔌 smabo-mcu：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
 - 【第9回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
 - **【第10回】🔄 首振り：スマホロボットにサーボモータで首振りさせる（MG996R）（この記事）**
 - 【第11回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)
@@ -335,4 +335,4 @@ smabo-appの画面下にある「カメラ（Camera）」ボタンをONにして
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck-rmap-0_v4.png" alt="smabo 製作ガイドのロードマップ図（🔄 首振り を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/neck-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（🔄 首振り を強調）" width="400">

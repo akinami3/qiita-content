@@ -1,5 +1,5 @@
 ---
-title: スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット【smabo 製作ガイド 第0回】
+title: 'スマホロボット「smabo」を作った ― 工具なしで組み立てられる手のひらサイズのロボット【smabo 製作ガイド 第0回】'
 tags:
   - ロボット
   - 3Dプリンタ
@@ -57,7 +57,7 @@ smaboには、以下の特徴があります。
 この連載は、以下のロードマップの順番に、smabo の作り方を解説します。
 上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/roadmap-all_v4.png" alt="smabo 製作ガイドのロードマップ図" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/roadmap-all_v5.png" alt="smabo 製作ガイドのロードマップ図" width="400">
 
 # 次回
 
@@ -73,7 +73,7 @@ smaboには、以下の特徴があります。
 - 【第5回】🎤 音声処理：[スマホロボットに音声認識と発話をさせる](https://qiita.com/akinami/items/8571bc36d3df62abb17b)
 - 【第6回】👁️ 画像処理：[スマホロボットにスマホのカメラで物体を認識させる](https://qiita.com/akinami/items/e29e584ded120b2b9934)
 - 【第7回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)
-- 【第8回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第8回】🔌 smabo-mcu：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
 - 【第9回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
 - 【第10回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
 - 【第11回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)

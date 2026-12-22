@@ -1,5 +1,5 @@
 ---
-title: スマホロボットにスマホのカメラで物体を認識させる【smabo 製作ガイド 第6回】
+title: 'スマホロボットにスマホのカメラで物体を認識させる【smabo 製作ガイド 第6回】'
 tags:
   - 画像認識
   - Flutter
@@ -190,7 +190,7 @@ smabo-webの「画像処理（Vision）」タブにて画像認識に関する�
 - 【第5回】🎤 音声処理：[スマホロボットに音声認識と発話をさせる](https://qiita.com/akinami/items/8571bc36d3df62abb17b)
 - **【第6回】👁️ 画像処理：スマホロボットにスマホのカメラで物体を認識させる（この記事）**
 - 【第7回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)
-- 【第8回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第8回】🔌 smabo-mcu：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
 - 【第9回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
 - 【第10回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
 - 【第11回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)
@@ -200,4 +200,4 @@ smabo-webの「画像処理（Vision）」タブにて画像認識に関する�
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-rmap-0_v4.png" alt="smabo 製作ガイドのロードマップ図（👁️ 画像処理 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/imgproc-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（👁️ 画像処理 を強調）" width="400">

@@ -1,5 +1,5 @@
 ---
-title: スマホロボットをROS 2と連携する【smabo 製作ガイド 第14回】
+title: 'スマホロボットをROS 2と連携する【smabo 製作ガイド 第14回】'
 tags:
   - ROS2
   - ROS
@@ -26,7 +26,7 @@ agreed_posting_campaign_term: false
 ## 概要
 
 :::note info
-本ページは「[smabo-esp32](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-mcu](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「smabo-ros」のセットアップ手順について解説します。
@@ -43,9 +43,9 @@ ROS 2通信を使うことで、以降のガイドで登場する「ナビゲー
 
 smabo-rosの中は、下図のようになっています。
 
-![smabo-ros の内部（smabo-app・smabo-esp32 から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-2_v6.png)
+![smabo-ros の内部（smabo-app・smabo-mcu から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-2_v7.png)
 
-![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぐ外部端末の 1 つ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-1_v5.png)
+![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぐ外部のプログラムの 1 つ）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-sys-1_v6.png)
 
 ## 必要パーツ
 
@@ -160,11 +160,11 @@ smabo-webアクセス時に、右下に「smabo-app に接続中」と表示さ�
 
 ![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続確認
+#### smabo-app <-> smabo-mcuの接続確認
 
-smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
+smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「ESP32 接続中」表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_esp32_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_mcu_connected.png)
 
 #### smabo-rosの起動
 
@@ -175,7 +175,7 @@ cd ~/smabo-ros
 ```
 
 ```bash
-SMABO_HUB_URL=ws://smabo-app.local:9090/ docker compose up
+SMABO_SERVER_URL=ws://smabo-app.local:9090 docker compose up
 ```
 
 #### smabo-rosの操作画面を開く
@@ -190,9 +190,9 @@ http://localhost:9091/
 
 #### smabo-app <-> 外部端末（smabo-ros）の接続確認
 
-smabo-webの「接続の確認」を開き、「外部端末」に`smabo-ros-bridge`が表示されればOKです。
+smabo-webの「接続の確認」を開き、「つながっているもの」に`smabo-ros-bridge`が表示されればOKです。
 
-![smabo-webの「接続の確認」の「外部端末」に、smabo-ros-bridgeが表示された状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_ext_connected_v2.png)
+![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_ext_connected_v3.png)
 <br>
 
 各種プログラムの起動、通信が確認できればOKです。
@@ -213,7 +213,7 @@ smabo-webの「接続の確認」を開き、「外部端末」に`smabo-ros-bri
 - 【第5回】🎤 音声処理：[スマホロボットに音声認識と発話をさせる](https://qiita.com/akinami/items/8571bc36d3df62abb17b)
 - 【第6回】👁️ 画像処理：[スマホロボットにスマホのカメラで物体を認識させる](https://qiita.com/akinami/items/e29e584ded120b2b9934)
 - 【第7回】🧩 ベースパーツの作成：[スマホロボットの土台を3Dプリントする](https://qiita.com/akinami/items/04c97d100fc39d940d81)
-- 【第8回】🔌 smabo-esp32：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
+- 【第8回】🔌 smabo-mcu：[スマホロボットをESP32で制御する](https://qiita.com/akinami/items/8009a5fc8e4c87c0923c)
 - 【第9回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)
 - 【第10回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)
 - 【第11回】🚗 移動ロボット：[スマホロボットに移動ロボットの機能を追加する（ttモータ）](https://qiita.com/akinami/items/9d3b250e8335293094e1)
@@ -223,4 +223,4 @@ smabo-webの「接続の確認」を開き、「外部端末」に`smabo-ros-bri
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-rmap-0_v4.png" alt="smabo 製作ガイドのロードマップ図（🤖 smabo-ros を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-ros-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（🤖 smabo-ros を強調）" width="400">
