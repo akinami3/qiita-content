@@ -108,9 +108,9 @@ def url(ch):
     if i and a.qiita_user:
         return f"https://qiita.com/{a.qiita_user}/items/{i}"
     if ch == "introduction":
-        return SITE + "/"
+        return SITE + "/ja/"
     page = {"smabo-face": "smabo_face", "smabo-sensors": "smabo_sensors"}.get(ch, ch)
-    return f"{SITE}/guides/{page}/"
+    return f"{SITE}/ja/guides/{page}/"    # the Japanese guides are under /ja/ (English is the default)
 
 
 # the name of each chapter on the roadmap figure (the site's public/js/roadmap.js: icon and label).
