@@ -1,5 +1,5 @@
 ---
-title: スマホロボットの顔を制御する【smabo 製作ガイド 第3回】
+title: 'スマホロボットの顔を制御する【smabo 製作ガイド 第3回】'
 tags:
   - Flutter
   - スマートフォン
@@ -34,10 +34,10 @@ agreed_posting_campaign_term: false
 具体的には、以下の内容を実施します。
 
 - smabo-webから、smaboの表情を変更
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_change.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye-change.gif)
 
 - smabo-webから、smaboの目をコントロール
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_control_manual.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye-control-manual.gif)
 
 ## 必要パーツ
 
@@ -87,7 +87,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-open-web.png)
 
 :::note info
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -97,38 +97,38 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
+![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web-app-connected.png)
 <br>
 
-その後、smabo-webの「顔（Face）」タブを開いてください。
+その後、smabo-webの「顔」タブを開いてください。
 
 ### smaboの顔のカスタマイズ
 
-smaboの顔は、「顔の設定（Face settings）」から設定を変更できます。
+smaboの顔は、「顔の設定」から設定を変更できます。
 
-![smabo-appの「Face Settings」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_face_settings_button.png)
+![smabo-appの「顔の設定」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-face-settings-button.png)
 <br>
 
 設定では「目の大きさ」「目の種類」「背景色の変更」などができます。
 
-![smabo-appの顔の設定画面（目の種類・背景色など）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_face_settings.png)
+![smabo-appの顔の設定画面（目の種類・背景色など）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-face-settings.png)
 
 ### smaboの表情の変更
 
-smabo-webの「顔（Face）」タブの「表情（Expression）」で表情の名前（smabo-appの「顔の設定（Face settings）」で付けた名前）を入力して「設定（Set）」をクリックするか、表情名のボタンをクリックすると、smaboの目の種類が変化します。名前の大文字・小文字は区別しません。
+smabo-webの「顔」タブの「表情」で表情名を入力し「設定」をクリックすると、smaboの表情が変化します。
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_change.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye-change.gif)
 
 ### smaboの目をコントローラーで動かす
 
-smaboの目はデフォルトでは、ランダムに動きますが、モードを「追従（Follow）」に変更すると、外部からの通信により自由に動かすことができます。
+smaboの目はデフォルトでは、ランダムに動きますが、モードを「追従」に変更すると、外部からの通信により自由に動かすことができます。
 
-![smabo-appの顔のモードを「Follow」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_eye_follow_mode.png)
+![smabo-appの顔のモードを「追従」に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-eye-follow-mode.png)
 <br>
 
-例えば、smabo-webの「顔（Face）」タブの「視線の操作（Gaze control）」でコントローラを操作すると、それに合わせて目が動くことが確認できます。
+例えば、smabo-webの「顔」タブの「視線の操作」でコントローラを操作すると、それに合わせて目が動くことが確認できます。
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye_control_manual.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/eye-control-manual.gif)
 
 # 次回
 
@@ -156,4 +156,4 @@ smaboの目はデフォルトでは、ランダムに動きますが、モード
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_face-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（😊 smaboの顔 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_face-rmap-0_v6.png" alt="smabo 製作ガイドのロードマップ図（😊 smaboの顔 を強調）" width="400">

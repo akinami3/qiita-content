@@ -1,5 +1,5 @@
 ---
-title: スマホロボットをESP32で制御する【smabo 製作ガイド 第8回】
+title: 'スマホロボットをESP32で制御する【smabo 製作ガイド 第8回】'
 tags:
   - ESP32
   - micropython
@@ -36,7 +36,7 @@ smabo-mcuは
 
 の役割を担います。
 
-![smabo システム構成図（smabo-mcu をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-mcu-sys-1_v6.png)
+![smabo システム構成図（smabo-mcu をハイライト）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-mcu-sys-1_v7.png)
 
 ## 必要パーツ
 
@@ -71,30 +71,29 @@ smabo-mcuは
 :::
 
 - smabo-hardware/stl/base/bread_board_stopper_bottom_l.stl
-    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper_bottom_l](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_print_bread_board_stopper_bottom_l.png)
+    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper_bottom_l](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-print-bread-board-stopper-bottom-l.png)
 
 - smabo-hardware/stl/base/bread_board_stopper_bottom_r.stl
-    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper_bottom_r](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_print_bread_board_stopper_bottom_r.png)
+    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper_bottom_r](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-print-bread-board-stopper-bottom-r.png)
 
 - smabo-hardware/stl/base/bread_board_stopper.stl
-    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_print_bread_board_stopper.png)
+    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-print-bread-board-stopper.png)
 
 - smabo-hardware/stl/base/mini_bread_board_stand.stl
-    ![3Dプリントしたミニブレッドボード用スタンド](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_print_mini_bread_board_stand.png)
+    ![3Dプリントしたミニブレッドボード用スタンド](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-print-mini-bread-board-stand.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_l.stl
-    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_l](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_print_pca9685_stopper_l.png)
+    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_l](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-print-pca9685-stopper-l.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_r_bottom.stl
-    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_r_bottom](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_print_pca9685_stopper_r_bottom.png)
+    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_r_bottom](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-print-pca9685-stopper-r-bottom.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_r_top.stl
-    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_r_top](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_print_pca9685_stopper_r_top.png)
+    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_r_top](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-print-pca9685-stopper-r-top.png)
 
-- 【オプション】smabo-hardware/stl/base/in_base_plate_wire_hole.stl
-    ![3Dプリントした仕切りパーツin_base_plate_wire_hole](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_print_in_base_plate_wire_hole.png)
-    - 本パーツは、「smabo内の仕切り」として使用できます。
-    ![smabo内の仕切りとして取り付けたin_base_plate](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_in_base_plate_partition.jpg)
+- 【オプション】smabo-hardware/stl/base/in_base_plate_wire_hole.stl  
+    本パーツは、「smabo内の仕切り」として使用できます。
+    ![3Dプリントした仕切りパーツin_base_plate_wire_hole](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-print-in-base-plate-wire-hole.png)
 
 ## ブレッドボードについて
 
@@ -108,24 +107,24 @@ smaboでは、
 
 ※ 左側を3.3Vにするのは、ESP32の信号ピン（3.3V系）に、3.3Vより高い電圧の信号が入らないようにするためです。
 
-![ブレッドボードの電源レーン（左側が3.3V、右側が6V）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_breadboard_power_rails_v2.png)
+![ブレッドボードの電源レーン（左側が3.3V、右側が6V）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-breadboard-power-rails.png)
 <br>
 
 そのため、真ん中のジャンプワイヤーは外してください。
 
-![ブレッドボード中央のジャンプワイヤーを外す](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_breadboard_remove_jumper.png)
+![ブレッドボード中央のジャンプワイヤーを外す](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-breadboard-remove-jumper.png)
 
 :::note info
 **ブレッドボードの中身について**
 
 ブレッドボードの裏面を見てみると、金属の棒が固定してあることがわかります。
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_breadboard_back.png" alt="" width="300">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-breadboard-back.png" alt="" width="300">
 <br>
 
 そのため、「同じ棒と繋がっている穴」に、複数のジャンプワイヤーを刺した場合、それらは回路的に繋がることになります。
 
-![ブレッドボード上で回路が繋がる穴の並び](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_breadboard_connection.png)
+![ブレッドボード上で回路が繋がる穴の並び](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-breadboard-connection.png)
 <br>
 
 特に、SAD101の場合
@@ -142,7 +141,7 @@ smaboでは、
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![smabo-mcu 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_base_bread_board_v2.gif)
+![smabo-mcu 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_base_bread_board_v3.gif)
 
 :::note info
 **組み立ての際のポイント**
@@ -155,7 +154,7 @@ smaboでは、
 - バッテリーボックスはsmaboの中に配置し、ジャンプワイヤーのみを外側に出して、ブレッドボードに挿す形で配線してください
   - 配線位置については、「配線」の章にて説明します
 
-![ESP32・ブレッドボード・サーボドライバの組み立て位置](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_assembly_points.jpg)
+![ESP32・ブレッドボード・サーボドライバの組み立て位置](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-assembly-points.jpg)
 :::
 
 ## 配線
@@ -165,7 +164,7 @@ smaboでは、
 
 SAD101購入時についていた、**+極のジャンプワイヤーは必ず外してください**。
 ついたままだと、**ESP32, アクチュエータが破損する**可能性があります。
-![ブレッドボード中央のジャンプワイヤーを外す](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_breadboard_remove_jumper.png)
+![ブレッドボード中央のジャンプワイヤーを外す](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-breadboard-remove-jumper.png)
 :::
 
 今回は、アクチュエータなどは動かさないため、以降の準備として「乾電池バッテリーの配線」のみを行います。
@@ -193,7 +192,7 @@ SAD101購入時についていた、**+極のジャンプワイヤーは必ず�
 
 ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場合）の配線図は、以下になります。
 
-![ESP32-DevKitCと電池ボックスの配線図](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/fritzing_mcu_battery_box_v2.png)
+![ESP32-DevKitCと電池ボックスの配線図](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/fritzing_mcu-battery-box.png)
 
 <!-- ## 完成形
 
@@ -215,12 +214,12 @@ https://thonny.org/
 
 ESP32とパソコンをUSBケーブルで接続した状態で、右下のボタンをクリックし「MicroPython(ESP32)」を選択します。
 
-![ThonnyでインタプリタにMicroPython(ESP32)を選択](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_thonny_select_interpreter.jpg)
+![ThonnyでインタプリタにMicroPython(ESP32)を選択](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-thonny-select-interpreter.png)
 <br>
 
 その後、「smabo-mcu」内のpythonファイルを全て選択した状態で右クリックし、「/にアップロード」を選択すると、esp32に書き込まれます。
 
-![Thonnyでソースコードをesp32にアップロード](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_thonny_upload_source.jpg)
+![Thonnyでソースコードをesp32にアップロード](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-thonny-upload-source.png)
 
 #### 設定ファイルの書き込み
 
@@ -228,7 +227,7 @@ ESP32とパソコンをUSBケーブルで接続した状態で、右下のボタ
 
 configsディレクトリからお手持ちのesp32の種類にあったjsonファイルを選択し、「config.json」という名前でコピーを作成します。
 
-![設定ファイルをコピーしてconfig.jsonを作成](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_config_copy.jpg)
+![設定ファイルをコピーしてconfig.jsonを作成](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-config-copy.png)
 <br>
 
 以下項目を、環境に応じて記載してください。
@@ -250,12 +249,12 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 となるため、ここで指定するSSIDは「G」がついている方にしてください。
 :::
 
-![config.jsonにWi-FiのSSID・パスワード・IPアドレスを設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_config_wifi_ip.jpg)
+![config.jsonにWi-FiのSSID・パスワードを設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-config-wifi.png)
 <br>
 
 設定の記入が完了したら、ソースコードの時と同様に、config.jsonをesp32へ書き込みます。
 
-![Thonnyでconfig.jsonをesp32へ書き込み](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_config_upload.jpg)
+![Thonnyでconfig.jsonをesp32へ書き込み](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-config-upload.png)
 
 ## 動作手順
 
@@ -281,7 +280,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-open-web.png)
 
 :::note info
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -291,19 +290,19 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
+![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web-app-connected.png)
 
 #### smabo-app <-> smabo-mcuの接続確認
 
 smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_mcu_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-mcu-connected.png)
 
 #### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-web-rest-ping.png)
 <br>
 
 各種プログラムの起動、通信が確認できればOKです。
@@ -312,7 +311,7 @@ smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のラン�
 
 次回は「【第9回】🤏 ハンド：[スマホロボットのハンドをサーボモータで動かす（SG90）](https://qiita.com/akinami/items/3b30f1a2910a72b1841e)」について解説します。
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand_manual.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-hand-manual.gif)
 
 # 目次
 
@@ -334,4 +333,4 @@ smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のラン�
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-mcu-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（🔌 smabo-mcu を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-mcu-rmap-0_v6.png" alt="smabo 製作ガイドのロードマップ図（🔌 smabo-mcu を強調）" width="400">

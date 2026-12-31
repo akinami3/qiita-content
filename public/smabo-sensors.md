@@ -1,5 +1,5 @@
 ---
-title: スマホロボットのセンサ情報を可視化する【smabo 製作ガイド 第4回】
+title: 'スマホロボットのセンサ情報を可視化する【smabo 製作ガイド 第4回】'
 tags:
   - Flutter
   - スマートフォン
@@ -83,7 +83,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-open-web.png)
 
 :::note info
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -93,21 +93,21 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
+![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web-app-connected.png)
 <br>
 
-その後、smabo-webの「センサー（Sensors）」タブを開いてください。
+その後、smabo-webの「センサー」タブを開いてください。
 
 ### 各種センサーの状態を可視化
 
 smaboの各種センサのON/OFFは左下のボタンで設定できます。
 
-![smabo-app左下のセンサーON/OFFボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_sensor_toggle.png)
+![smabo-app左下のセンサーON/OFFボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-sensor-toggle.png)
 <br>
 
-センサをONにした状態で、smabo-webの「センサー（Sensors）」タブを確認すると、各種センサの情報を可視化できます。
+センサをONにした状態で、smabo-webの「センサー」タブを確認すると、各種センサの情報を可視化できます。
 
-![smabo-webで可視化したスマホのセンサー情報](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_sensor_web.png)
+![smabo-webで可視化したスマホのセンサー情報](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-sensor-web.png)
 
 # 次回
 
@@ -133,4 +133,4 @@ smaboの各種センサのON/OFFは左下のボタンで設定できます。
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_sensors-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（📲 スマホセンサ を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_sensors-rmap-0_v6.png" alt="smabo 製作ガイドのロードマップ図（📲 スマホセンサ を強調）" width="400">

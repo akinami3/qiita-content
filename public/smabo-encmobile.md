@@ -1,5 +1,5 @@
 ---
-title: スマホロボットの自己位置をオドメトリで推定する（DG01D-E）【smabo 製作ガイド 第13回】
+title: 'スマホロボットの自己位置をオドメトリで推定する（DG01D-E）【smabo 製作ガイド 第13回】'
 tags:
   - ESP32
   - micropython
@@ -34,7 +34,7 @@ agreed_posting_campaign_term: false
 具体的には、以下の内容を実施します。
 
 - エンコーダ付きDCモータによる移動量推定
-    ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_drive_real.gif)
+    ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-drive-real.gif)
 
 ## 必要パーツ
 
@@ -60,16 +60,16 @@ agreed_posting_campaign_term: false
 :::
 
 - smabo-hardware/stl/mobile_robot/DG01D-E/DG1D-E_bottom.stl
-    ![3Dプリントしたエンコーダ付移動ロボット用パーツDG1D-E_bottom](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_print_DG1D-E_bottom.png)
+    ![3Dプリントしたエンコーダ付移動ロボット用パーツDG1D-E_bottom](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-print-DG1D-E-bottom.png)
 
 - smabo-hardware/stl/mobile_robot/DG01D-E/DG01D-E_stopper1_L.stl
-    ![3Dプリントした左モーター固定パーツDG01D-E_stopper1_L](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_print_DG01D-E_stopper1_L.png)
+    ![3Dプリントした左モーター固定パーツDG01D-E_stopper1_L](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-print-DG01D-E-stopper1-L.png)
 
 - smabo-hardware/stl/mobile_robot/DG01D-E/DG01D-E_stopper1_R.stl
-    ![3Dプリントした右モーター固定パーツDG01D-E_stopper1_R](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_print_DG01D-E_stopper1_R.png)
+    ![3Dプリントした右モーター固定パーツDG01D-E_stopper1_R](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-print-DG01D-E-stopper1-R.png)
 
 - smabo-hardware/stl/mobile_robot/DG01D-E/DG01D-E_stopper2_LR.stl
-    ![3Dプリントしたモーター固定パーツDG01D-E_stopper2_LR](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_print_DG01D-E_stopper2_LR.png)
+    ![3Dプリントしたモーター固定パーツDG01D-E_stopper2_LR](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-print-DG01D-E-stopper2-LR.png)
 
 ## 組み立て手順
 
@@ -77,7 +77,7 @@ agreed_posting_campaign_term: false
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![エンコーダ付移動ロボット 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_smabo_DG01D-E.gif)
+![エンコーダ付移動ロボット 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_smabo_DG01D-E_v3.gif)
 
 :::note info
 **組み立ての際のポイント**
@@ -85,13 +85,13 @@ agreed_posting_campaign_term: false
 組み立て動画では、DG01D-E、及びどこでもキャスターSの取り付け手順は分からないため、以下に記載します。
 
 最初に、下図のように「dc_motor_caster.stl」にどこでもキャスターSを貼り付けます。
-![どこでもキャスターSを貼り付ける前のdc_motor_caster](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/dc_motor_caster_before.jpg)
-![どこでもキャスターSを貼り付けたdc_motor_caster](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/dc_motor_caster_after.jpg)
+![どこでもキャスターSを貼り付ける前のdc_motor_caster](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/dc-motor-caster-before.jpg)
+![どこでもキャスターSを貼り付けたdc_motor_caster](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/dc-motor-caster-after.jpg)
 <br>
 
 次に、「DG1D-E_bottom.stl」に対して「DG01D-E_stopper1_L.stl」「DG01D-E_stopper1_R.stl」「DG01D-E_stopper2_LR.stl」を使って、DG01D-Eを固定します。
 
-![DG01D-E_stopper1_L・stopper1_R・stopper2_LRでDG01D-Eを固定したDG1D-E_bottom](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_dg01de_fixed.jpg)
+![DG01D-E_stopper1_L・stopper1_R・stopper2_LRでDG01D-Eを固定したDG1D-E_bottom](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-dg01de-fixed.jpg)
 
 :::
 
@@ -102,7 +102,7 @@ agreed_posting_campaign_term: false
 
 SAD101購入時についていた、**+極のジャンプワイヤーは必ず外してください**。
 ついたままだと、**ESP32, アクチュエータが破損する**可能性があります。
-![ブレッドボード中央のジャンプワイヤーを外す](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_breadboard_remove_jumper.png)
+![ブレッドボード中央のジャンプワイヤーを外す](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-breadboard-remove-jumper.png)
 :::
 
 下記表の内容に従って、配線します。
@@ -157,7 +157,7 @@ SAD101購入時についていた、**+極のジャンプワイヤーは必ず�
 
 ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場合）の配線図は、以下になります。
 
-![エンコーダ付きモーターDG01D-EとESP32の配線図](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/fritzing_encmobile.png)
+![エンコーダ付きモーターDG01D-EとESP32の配線図](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/fritzing_encmobile_v2.png)
 
 :::note info
 **配線の際のポイント**
@@ -177,7 +177,7 @@ DG01D-Eのケーブルは、上から
 
 ※ 逆順に接続すると、DG01D-Eが破損する可能性があります。
 
-![ケーブルを挿したDG01D-E。ケーブルの色の順番を確認する向き](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_dg01de_cable.jpg)
+![ケーブルを挿したDG01D-E。ケーブルの色の順番を確認する向き](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-dg01de-cable.jpg)
 
 :::
 
@@ -185,7 +185,7 @@ DG01D-Eのケーブルは、上から
 
 今回作成したロボットの完成形は下図のようになります。
 
-![エンコーダ付移動ロボットの完成形](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_complete.jpg)
+![エンコーダ付移動ロボットの完成形](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-complete.jpg)
 
 ## 動作手順
 
@@ -213,7 +213,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-open-web.png)
 
 :::note info
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -223,44 +223,44 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
+![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web-app-connected.png)
 
 #### smabo-app <-> smabo-mcuの接続確認
 
 smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_mcu_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-mcu-connected.png)
 
 #### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-web-rest-ping.png)
 <br>
 
-その後、smabo-webの「設定（Config）」タブを開いてください。
+その後、smabo-webの「設定」タブを開いてください。
 
 ### エンコーダ走行の有効化
 
-smabo-webの「設定（Config）」タブにて
+smabo-webの「設定」タブにて
 
 - 「dc_drive」を有効化し、
 - 「dc_drive」の中の「encoder」を有効化
 
 します。
 
-![smabo-webのConfigでdc_driveとその中のencoderを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_config_encoder_enable.png)
+![smabo-webの設定でdc_driveとその中のencoderを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-config-encoder-enable.png)
 
 ### 動作確認
 
-「走行（Drive）」タブにて、コントローラでsmaboを動作させた時に、
-- 「位置（Position）」の値や「走行の軌跡（Trail Map）」での軌道が実際のsmaboの位置に合わせて変化
+「走行」タブにて、コントローラでsmaboを動作させた時に、
+- 「位置」の値や「走行の軌跡」での軌道が実際のsmaboの位置に合わせて変化
 
 していればOKです。
 
-![smabo-webのDriveタブのPositionとTrail Map](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_drive_odom.png)
+![smabo-webの走行タブの位置と走行の軌跡](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-drive-odom.png)
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile_drive_real.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-drive-real.gif)
 
 # 次回
 
@@ -286,4 +286,4 @@ smabo-webの「設定（Config）」タブにて
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（⚙️ エンコーダ付 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/encmobile-rmap-0_v6.png" alt="smabo 製作ガイドのロードマップ図（⚙️ エンコーダ付 を強調）" width="400">

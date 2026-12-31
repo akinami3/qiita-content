@@ -1,5 +1,5 @@
 ---
-title: スマホロボットでロボットアームの動作計画をする（MoveIt2）【smabo 製作ガイド 第16回】
+title: 'スマホロボットでロボットアームの動作計画をする（MoveIt2）【smabo 製作ガイド 第16回】'
 tags:
   - ROS2
   - Moveit2
@@ -34,7 +34,7 @@ agreed_posting_campaign_term: false
 具体的には、以下の内容を実施します。
 
 - 動作計画の実施
-  ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_real.gif)
+  ![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-real.gif)
 
 ## 必要パーツ
 
@@ -60,7 +60,7 @@ agreed_posting_campaign_term: false
 
 ※ 新たに配線はしていないため、「[ロボットアーム](https://qiita.com/akinami/items/668459691cc4cafd1b10)」の時と同じになります。
 
-![ロボットアームを取り付けたsmaboの完成形](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm_complete.webp)
+![ロボットアームを取り付けたsmaboの完成形](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/arm-complete.webp)
 
 ## 動作手順
 
@@ -88,7 +88,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-open-web.png)
 
 :::note info
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -98,19 +98,19 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
+![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web-app-connected.png)
 
 #### smabo-app <-> smabo-mcuの接続確認
 
 smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_mcu_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-mcu-connected.png)
 
 #### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-web-rest-ping.png)
 
 #### smabo-rosの起動
 
@@ -138,59 +138,59 @@ http://localhost:9091/
 
 smabo-webの「接続の確認」を開き、「つながっているもの」に`smabo-ros-bridge`が表示されればOKです。
 
-![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_ext_connected_v3.png)
+![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web-ext-connected.png)
 <br>
 
-次に、smabo-rosの操作画面の「動作計画（Motion Plan）」タブを開いてください。
+次に、smabo-rosの操作画面の「動作計画」タブを開いてください。
 
 ### サーボ設定
 
-smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、
+smabo-webの「設定」タブの「モード/サーボ」にて、
 
 - 「arm_joint_1」「arm_joint_2」「arm_joint_3」「arm_joint_4」を有効化
-- 「mode」を「manual」
+- 「モード」を「手動」
 
-に設定し、「保存（Save）」をクリックしてください。
+に設定し、「保存」をクリックしてください。
 
-![smabo-webのConfigタブ。「arm_joint_1」〜「arm_joint_4」の有効化と「mode」の「manual」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_servo_settings_v2.png)
+![smabo-webの設定タブ。「arm_joint_1」〜「arm_joint_4」の有効化と「モード」の「手動」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-servo-settings.png)
 
 ### 動作計画の起動
 
-smabo-rosの操作画面の「動作計画（Motion Plan）」タブで、「MoveIt を開始（Start MoveIt）」をクリックし、「動作計画: 実行中（Motion Plan: running）」と表示されるまで待ちます。
+smabo-rosの操作画面の「動作計画」タブで、「MoveIt を開始」をクリックし、「動作計画: 実行中」と表示されるまで待ちます。
 
-![smabo-rosの操作画面のMotion Planタブ。「Start MoveIt」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_start_v4.png)
+![smabo-rosの操作画面のMotion Planタブ。「Start MoveIt」ボタンを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-start.png)
 
 ### 目標姿勢の指定
 
 ロボットアームを動かしたい姿勢に設定します。
 
-最初に、「計画グループ（Planning group）」で動かすグループを選択します。
+最初に、「計画グループ」で動かすグループを選択します。
 
 ここでは、「arm」を選択してください。
 
-![smabo-rosの操作画面のMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_group_arm_v4.png)
+![smabo-rosの操作画面のMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-group-arm.png)
 <br>
 
 次に、ロボットアームの姿勢を設定します。
 
 arm_joint_1〜3を任意の角度に設定してください。
 
-![smabo-rosの操作画面のMotion Planタブ。arm_joint_1〜3の目標角度のスライダーを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_goal_joints_v4.png)
+![smabo-rosの操作画面のMotion Planタブ。arm_joint_1〜3の目標角度のスライダーを赤枠で囲んだ画面](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-goal-joints.png)
 
 ### 計画と実行
 
 動作計画のプランと実行を行います。
 
-最初に、「計画（Plan）」をクリックすると、ロボットアームが現在姿勢から目標姿勢までに至る動作が計画されます。
+最初に、「計画」をクリックすると、ロボットアームが現在姿勢から目標姿勢までに至る動作が計画されます。
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_web.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-web.gif)
 <br>
 
-そして、「実行（Execute）」をクリックすると、実際のsmaboのアームがPlanで計画した内容に従って、動作することを確認できます。
+そして、「実行」をクリックすると、実際のsmaboのアームがPlanで計画した内容に従って、動作することを確認できます。
 
-※ 下動画では、「計画して実行（Plan & Execute）」ボタンにより、計画と動作を同時に実施しています。
+※ 下動画では、「計画して実行」ボタンにより、計画と動作を同時に実施しています。
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan_real.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-real.gif)
 
 # 目次
 
@@ -212,4 +212,4 @@ arm_joint_1〜3を任意の角度に設定してください。
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - **【第16回】📐 動作計画：スマホロボットでロボットアームの動作計画をする（MoveIt2）（この記事）**
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（📐 動作計画 を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/plan-rmap-0_v6.png" alt="smabo 製作ガイドのロードマップ図（📐 動作計画 を強調）" width="400">
