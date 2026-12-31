@@ -1,5 +1,5 @@
 ---
-title: スマホロボットのハンドをサーボモータで動かす（SG90）【smabo 製作ガイド 第9回】
+title: 'スマホロボットのハンドをサーボモータで動かす（SG90）【smabo 製作ガイド 第9回】'
 tags:
   - ESP32
   - micropython
@@ -33,10 +33,10 @@ agreed_posting_campaign_term: false
 
 具体的には、以下の内容を実施します。
 - ハンドのコントローラー制御
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand_manual.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-hand-manual.gif)
 
 - ハンドのランダム制御
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand_random.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-hand-random.gif)
 
 ## 必要パーツ
 
@@ -63,19 +63,19 @@ agreed_posting_campaign_term: false
 
 - smabo-hardware/stl/hand/sg90/sg90_plate_1.stl × 2
     左右で同じパーツを使用するため、2つ印刷します
-    ![3Dプリントしたハンド用パーツsg90_plate_1](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_print_sg90_plate_1.png)
+    ![3Dプリントしたハンド用パーツsg90_plate_1](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-print-sg90-plate-1.png)
 
 - smabo-hardware/stl/hand/sg90/sg90_plate_2.stl × 2
     左右で同じパーツを使用するため、2つ印刷します
-    ![3Dプリントしたハンド用パーツsg90_plate_2](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_print_sg90_plate_2.png)
+    ![3Dプリントしたハンド用パーツsg90_plate_2](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-print-sg90-plate-2.png)
 
 - smabo-hardware/stl/hand/sg90/sg90_base.stl × 2
     左右で同じパーツを使用するため、2つ印刷します
-    ![3Dプリントしたハンド用パーツsg90_base](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_print_sg90_base.png)
+    ![3Dプリントしたハンド用パーツsg90_base](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-print-sg90-base.png)
 
 - smabo-hardware/stl/hand/sg90/arm_hand.stl × 2
     左右で同じパーツを使用するため、2つ印刷します
-    ![3Dプリントしたハンド用パーツarm_hand](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_print_arm_hand.png)
+    ![3Dプリントしたハンド用パーツarm_hand](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-print-arm-hand.png)
 
 ## 組み立て手順
 
@@ -83,7 +83,7 @@ agreed_posting_campaign_term: false
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![ハンド 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_hand_v2.gif)
+![ハンド 組み立て手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_hand_v3.gif)
 
 :::note info
 **組み立ての際のポイント**
@@ -91,16 +91,16 @@ agreed_posting_campaign_term: false
 組み立て動画では、SG90の取り付け手順は分からないため、以下に記載します。
 
 なお、各ハンドの可動範囲は下動画のようになるため、参考にしながら組み立ててください。
-![ハンド 可動範囲](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_hand_joint_range.gif)
+![ハンド 可動範囲](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/asm_hand_joint_range_v3.gif)
 <br>
 
 最初に、下図のように「sg90_plate_1」と「sg90_plate_2」でsg90を固定し、ボディに取り付けます。
-![sg90_plateでSG90サーボを固定する手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_create_1.jpg)
-![SG90サーボを固定したハンドパーツをボディに取り付ける手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_create_2.jpg)
+![sg90_plateでSG90サーボを固定する手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-create-1.jpg)
+![SG90サーボを固定したハンドパーツをボディに取り付ける手順](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-create-2.jpg)
 <br>
 
 そして、sg90_baseを上から被せてホーンをはめ込みます（工具不要でも組み立て可能ですが、SG90に付属のネジでホーンとサーボを固定してもOKです）。
-![sg90_baseを上からスライドさせてサーボホーンにはめる](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_create_3.jpg)
+![sg90_baseを上からスライドさせてサーボホーンにはめる](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-create-3.jpg)
 :::
 
 ## 配線
@@ -144,7 +144,7 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 
 ※ デフォルト設定の場合、左腕のサーボをchannel=0, 右腕のサーボをchannel=1に接続してください。
 
-![ハンド用サーボ2個とPCA9685・ESP32の配線図](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/fritzing_hand_v2.png)
+![ハンド用サーボ2個とPCA9685・ESP32の配線図](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/fritzing_hand_v3.png)
 
 :::note info
 **配線の際のポイント**
@@ -156,7 +156,7 @@ SG90のケーブルは、smabo背面右下の隙間から通す形でPCA9685に�
 
 今回作成したロボットの完成形は下図のようになります。
 
-![ハンドを取り付けたsmaboの完成形](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand.jpg)
+![ハンドを取り付けたsmaboの完成形](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-hand.jpg)
 
 ## 動作手順
 
@@ -182,7 +182,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-open-web.png)
 
 :::note info
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -192,33 +192,33 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web_app_connected.png)
+![smabo-web右下の接続表示](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/web-app-connected.png)
 
 #### smabo-app <-> smabo-mcuの接続確認
 
 smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app_mcu_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/app-mcu-connected.png)
 
 #### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/mcu-web-rest-ping.png)
 <br>
 
-その後、smabo-webの「設定（Config）」タブを開いてください。
+その後、smabo-webの「設定」タブを開いてください。
 
 ### サーボ設定
 
-smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、各サーボの設定を変更可能です。
+smabo-webの「設定」タブの「モード/サーボ」にて、各サーボの設定を変更可能です。
 
 最初に、「ハンドの左右のサーボモータは反対方向についている」ため、回転方向を合わせるために、
-- 「right_hand」のみ「inverse」を有効
+- 「right_hand」のみ「反転」を有効
 
-にし、「保存（Save）」をクリックします。
+にし、「保存」をクリックします。
 
-![smabo-webのConfigでright_handのinverseを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_servo_inverse.png)
+![smabo-webの設定でright_handの反転を有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-servo-inverse.png)
 <br>
 
 次に、
@@ -226,37 +226,37 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 
 します。
 
-![smabo-webのConfigでleft_handとright_handを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_servo_enable.png)
+![smabo-webの設定でleft_handとright_handを有効化](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-servo-enable.png)
 
 ### コントローラー制御
 
 コントローラー制御の手順を説明します。
 
-「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、left_hand, right_handの
+「設定」タブの「モード/サーボ」にて、left_hand, right_handの
 
-- 「mode」を「manual」
+- 「モード」を「手動」
 
-に設定し、「保存（Save）」をクリックしてください。
+に設定し、「保存」をクリックしてください。
 
-![ハンドのサーボのmodeをmanualに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_mode_manual.png)
+![ハンドのサーボのモードを手動に設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-mode-manual.png)
 <br>
 
-「サーボ（Servo）」タブで各サーボの角度を変更すると、それに合わせて左右の腕が動作します。
+「サーボ」タブで各サーボの角度を変更すると、それに合わせて左右の腕が動作します。
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand_manual.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-hand-manual.gif)
 
 ### ランダム制御
 
 ランダム制御の手順を説明します。
 
-「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、left_hand, right_handの
+「設定」タブの「モード/サーボ」にて、left_hand, right_handの
 
-- 「mode」を「random」
-- 「group」を「hands」
+- 「モード」を「ランダム」
+- 「グループ」を「hands」
 
-に設定し、「保存（Save）」をクリックしてください。
+に設定し、「保存」をクリックしてください。
 
-![ハンドのサーボのmodeをrandom、groupをhandsに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_mode_random.png)
+![ハンドのサーボのモードをランダム、グループをhandsに設定](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-mode-random.png)
 
 :::note info
 **random_group**
@@ -265,20 +265,20 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 
 逆に、左右のハンドを異なるタイミングでランダムに動かしたい場合は、left_hand, right_handそれぞれが別のrandom_groupに属するように設定してください。
 
-なお、新規のrandom_groupは「+ ランダムのグループを追加（+ Add Random group）」をクリックすると、追加できます。
+なお、新規のrandom_groupは「+ ランダムのグループを追加」をクリックすると、追加できます。
 
-![smabo-webの「Add Random group」でランダム動作グループを追加](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand_add_random_group.png)
+![smabo-webの「+ ランダムのグループを追加」でランダム動作グループを追加](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-add-random-group.png)
 :::
 
 しばらく待つと、ランダムなタイミングで左右のハンドが動作することが確認できます。
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_hand_random.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-hand-random.gif)
 
 # 次回
 
 次回は「【第10回】🔄 首振り：[スマホロボットにサーボモータで首振りさせる（MG996R）](https://qiita.com/akinami/items/4ead7552bfb257bbf110)」について解説します。
 
-![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo_neck_manual.gif)
+![](https://raw.githubusercontent.com/akinami3/qiita-content/main/images/smabo-neck-manual.gif)
 
 # 目次
 
@@ -300,4 +300,4 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 - 【第15回】🗺️ ナビゲーション：[スマホロボットでSLAMとナビゲーションをする（LD19, Nav2）](https://qiita.com/akinami/items/e3217110fd9b39f00512)
 - 【第16回】📐 動作計画：[スマホロボットでロボットアームの動作計画をする（MoveIt2）](https://qiita.com/akinami/items/39ab27aa6cb5ad450dc8)
 
-<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-rmap-0_v5.png" alt="smabo 製作ガイドのロードマップ図（🤏 ハンド を強調）" width="400">
+<img src="https://raw.githubusercontent.com/akinami3/qiita-content/main/images/hand-rmap-0_v6.png" alt="smabo 製作ガイドのロードマップ図（🤏 ハンド を強調）" width="400">
